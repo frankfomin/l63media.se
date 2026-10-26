@@ -1,53 +1,45 @@
 import type { Metadata } from 'next'
-
-import { cn } from '@/utilities/ui'
-import { GeistMono } from 'geist/font/mono'
-import { GeistSans } from 'geist/font/sans'
 import React from 'react'
-
-import { AdminBar } from '@/components/AdminBar'
-import { Footer } from '@/Footer/Component'
-import { Header } from '@/Header/Component'
-import { Providers } from '@/providers'
-import { InitTheme } from '@/providers/Theme/InitTheme'
-import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { draftMode } from 'next/headers'
-
+import localFont from 'next/font/local'
 import './globals.css'
-import { getServerSideURL } from '@/utilities/getURL'
+import { cn } from '@/lib/utils'
+import { ThemeProvider } from '@/components/theme-provider'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { Nav } from '@/components/nav'
+
+export const metadata: Metadata = {
+  title: 'L63 Media',
+  description: 'Portfolio',
+}
+
+const satoshi = localFont({
+  src: '../../../public/fonts/satoshi-variable.woff2',
+  variable: '--font-satoshi',
+  weight: '300 900',
+})
+
+const neco = localFont({
+  src: '../../../public/fonts/neco-variable.woff2',
+  variable: '--font-neco',
+  weight: '400 900',
+})
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { isEnabled } = await draftMode()
-
+  const payload = await getPayload({ config })
+  const nav = await payload.findGlobal({ slug: 'nav' })
   return (
-    <html className={cn(GeistSans.variable, GeistMono.variable)} lang="en" suppressHydrationWarning>
-      <head>
-        <InitTheme />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
-      </head>
+    <html
+      lang="sv"
+      suppressHydrationWarning
+      className={cn('h-full', 'antialiased ', satoshi.variable, neco.variable)}
+    >
       <body>
-        <Providers>
-          <AdminBar
-            adminBarProps={{
-              preview: isEnabled,
-            }}
-          />
-
-          <Header />
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          <Nav nav={nav} />
           {children}
-          <Footer />
-        </Providers>
+        </ThemeProvider>
       </body>
     </html>
   )
-}
-
-export const metadata: Metadata = {
-  metadataBase: new URL(getServerSideURL()),
-  openGraph: mergeOpenGraph(),
-  twitter: {
-    card: 'summary_large_image',
-    creator: '@payloadcms',
-  },
 }

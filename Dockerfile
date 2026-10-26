@@ -48,6 +48,9 @@ ENV NODE_ENV production
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
+# Used by the Video collection to convert uploads to MP4
+RUN apk add --no-cache ffmpeg
+
 # Remove this line if you do not have this folder
 COPY --from=builder /app/public ./public
 

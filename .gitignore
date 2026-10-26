@@ -7,7 +7,8 @@ node_modules
 next-env.d.ts
 .vercel
 
-# Payload default media upload directory
+# Payload media uploads (local dev only)
+/media/
 public/media/
 
 public/robots.txt
@@ -20,3 +21,6 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo

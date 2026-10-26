@@ -1,0 +1,82 @@
+import { GlobalConfig } from 'payload'
+
+export const Home: GlobalConfig = {
+  slug: 'home',
+  access: { read: () => true },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          name: 'hero',
+          label: 'Hero',
+          fields: [
+            { name: 'title', type: 'text', required: true },
+            {
+              name: 'bgImage',
+              label: 'Background image',
+              type: 'upload',
+              relationTo: 'media',
+              required: true,
+            },
+            { name: 'logo', type: 'upload', relationTo: 'media', required: true },
+          ],
+        },
+        {
+          name: 'projects',
+          label: 'Projects',
+          fields: [
+            {
+              name: 'featuredProjects',
+              label: 'Featured projects',
+              type: 'relationship',
+              relationTo: 'projects',
+              hasMany: true,
+              admin: {
+                isSortable: true,
+                description:
+                  'Shown in this order in the carousel. The middle project is centered when the page loads.',
+              },
+            },
+          ],
+        },
+        {
+          name: 'about',
+          fields: [
+            {
+              name: 'heading',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'subtitle',
+              type: 'text',
+              required: true,
+              defaultValue: 'placeholder',
+            },
+            {
+              name: 'bio',
+              type: 'textarea',
+              required: true,
+              defaultValue: 'Placeholder',
+            },
+
+            {
+              name: 'aboutImages',
+              label: 'About images',
+              type: 'array',
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
