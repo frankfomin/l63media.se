@@ -97,11 +97,13 @@ export interface Config {
     home: Home;
     about: About;
     nav: Nav;
+    footer: Footer;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
     nav: NavSelect<false> | NavSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
   };
   locale: null;
   widgets: {
@@ -538,6 +540,33 @@ export interface Nav {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  footer: {
+    word1: string;
+    word2: string;
+    word3: string;
+    latitude: string;
+    city: string;
+    longitude: string;
+    bgImage: number | Media;
+    email?: string | null;
+    socials?:
+      | {
+          platform: string;
+          handle: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
@@ -593,6 +622,35 @@ export interface NavSelect<T extends boolean = true> {
     | T
     | {
         logo?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  footer?:
+    | T
+    | {
+        word1?: T;
+        word2?: T;
+        word3?: T;
+        latitude?: T;
+        city?: T;
+        longitude?: T;
+        bgImage?: T;
+        email?: T;
+        socials?:
+          | T
+          | {
+              platform?: T;
+              handle?: T;
+              url?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;

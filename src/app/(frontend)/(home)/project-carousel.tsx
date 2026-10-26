@@ -9,14 +9,8 @@ import { cn } from '@/lib/utils'
 
 type EmblaApi = NonNullable<UseEmblaCarouselType[1]>
 
-// Jump instead of animating when the visitor has asked for reduced motion
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/**
- * Writes each slide's distance from the center to `--distance` (0 = centered, 1 = neighbour
- * or further). The scale, dimming and title fade in the markup are derived from it in CSS,
- * so they follow the finger while dragging instead of jumping when the selection changes.
- */
 function updateDepth(api: EmblaApi) {
   const snaps = api.scrollSnapList()
   const progress = api.scrollProgress()
@@ -31,18 +25,21 @@ function updateDepth(api: EmblaApi) {
 
 export function ProjectCarousel({ projects }: { projects: Project[] }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
     align: 'center',
     containScroll: false,
-    startIndex: Math.floor(projects.length / 2),
+    startIndex: 0,
   })
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   useEffect(() => {
     if (!emblaApi) return
     const updateButtons = () => {
       setCanScrollPrev(emblaApi.canScrollPrev())
       setCanScrollNext(emblaApi.canScrollNext())
+      setCurrentIndex(emblaApi.selectedScrollSnap())
     }
     updateButtons()
     updateDepth(emblaApi)
@@ -103,19 +100,9 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
                     media={p.coverImage}
                     fill
                     sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 80vw"
-                    className="object-cover"
-                  />
-                  <div
-                    className="absolute inset-0 bg-black"
-                    style={{ opacity: 'calc(0.5 * var(--distance, 0))' }}
+                    style={{ opacity: 'calc(1 - 0.6 * var(--distance, 0))' }}
                   />
                 </div>
-                <h4
-                  className="mt-4 text-center"
-                  style={{ opacity: 'calc(1 - 2 * var(--distance, 0))' }}
-                >
-                  {p.title}
-                </h4>
               </Link>
             </article>
           ))}

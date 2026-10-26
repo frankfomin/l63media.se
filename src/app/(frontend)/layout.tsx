@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { Nav } from '@/components/nav'
+import { Footer } from '@/components/footer'
 
 export const metadata: Metadata = {
   title: 'L63 Media',
@@ -28,6 +29,8 @@ const neco = localFont({
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const payload = await getPayload({ config })
   const nav = await payload.findGlobal({ slug: 'nav' })
+  const footer = await payload.findGlobal({ slug: 'footer' })
+
   return (
     <html
       lang="sv"
@@ -38,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ThemeProvider attribute="class" defaultTheme="dark">
           <Nav nav={nav} />
           {children}
+          <Footer footer={footer.footer} />
         </ThemeProvider>
       </body>
     </html>

@@ -5,48 +5,95 @@
   --font-display: var(--font-neco);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
 }
 
+/*
+ * Each size carries its own weight and tracking, so one class sets the whole style.
+ * Small text is never lighter than 500: thinner weights break up on the dark background.
+ */
 @theme {
   --text-display: clamp(3.5rem, 2rem + 7vw, 9rem);
-  --text-display--line-height: 0.9;
-  --text-display--letter-spacing: -0.03em;
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 900;
 
   --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
-  --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.02em;
+  --text-h1--line-height: 0.95;
+  --text-h1--font-weight: 700;
 
   --text-h2: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
   --text-h2--line-height: 1.1;
+  --text-h2--font-weight: 700;
 
   --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
-  --text-h3--line-height: 1.2;
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 800;
 
-  --text-h4: 1.25rem;
-  --text-h4--line-height: 1.3;
+  --text-h4: 1.3125rem;
+  --text-h4--line-height: 1.25;
+  --text-h4--letter-spacing: -0.02em;
+  --text-h4--font-weight: 800;
+
+  /* Large Satoshi paragraph at h2 size, e.g. the first bio on the about page */
+  --text-statement: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-statement--line-height: 1.12;
+  --text-statement--letter-spacing: -0.025em;
+  --text-statement--font-weight: 600;
+
+  /* Short standout text: subtitles, intro bios, the footer email and time */
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.01em;
+  --text-lead--font-weight: 500;
 
   --text-body: 1.0625rem;
   --text-body--line-height: 1.6;
+  --text-body--font-weight: 500;
+
+  /* Small uppercase labels; pair with `uppercase` */
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.16em;
+  --text-label--font-weight: 500;
 }
 
 :root {
   --background: oklch(100% 0 0);
   --foreground: oklch(27.3% 0 0);
+  /* Secondary text: labels, handles, captions */
+  --muted: oklch(55.6% 0 0);
 }
 
 @layer base {
+  /* Hide the page scrollbar; scrolling still works */
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Full-width sections use 100vw, which includes the scrollbar; stop that adding a horizontal scroll */
   body {
     overflow-x: clip;
+    @apply text-body;
   }
 
+  /* Weight comes from the text-* size, so a heading set at another size gets that size's weight */
   h1,
   h2,
-  h3,
+  h3 {
+    @apply font-display text-balance;
+  }
+
+  /* Neco's slab details get muddy this small; give display-size h4–h6 `font-display` */
   h4,
   h5,
   h6 {
-    @apply font-display font-bold text-balance;
+    @apply font-sans text-balance;
   }
 
   h1 {
@@ -69,6 +116,45 @@
 
   p {
     @apply text-pretty;
+  }
+}
+
+/* View transitions: classes here are the values passed to <ViewTransition> enter/exit props */
+:root {
+  --duration-exit: 500ms;
+  --duration-enter: 150ms;
+  --ease-page: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Old page fades out first, then the new one fades in */
+::view-transition-old(.fade-out) {
+  animation: var(--duration-exit) var(--ease-page) both vt-fade reverse;
+}
+::view-transition-new(.fade-in) {
+  animation: var(--duration-enter) var(--ease-page) var(--duration-exit) both vt-fade;
+}
+
+/* Nav stays put while the pages fade */
+::view-transition-group(site-nav) {
+  animation: none;
+  z-index: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
 

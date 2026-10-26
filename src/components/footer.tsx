@@ -1,0 +1,105 @@
+import { cn } from '@/lib/utils'
+import { Footer as TFooter } from '@/payload-types'
+import { LocalTime } from './local-time'
+import { PayloadImage } from './payload-image'
+
+export const dynamic = 'force-dynamic'
+
+export function Footer({ footer }: { footer: TFooter['footer'] }) {
+  return (
+    <footer className="max-w-[120rem] mx-auto px-4">
+      <div className="relative h-screen">
+        <PayloadImage
+          quality={95}
+          className="absolute object-cover rounded-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-full w-full -z-50"
+          media={footer.bgImage}
+        />
+
+        <section className="uppercase h-full flex-1 pb-30">
+          <div className="flex flex-col gap-5 pt-30 items-center h-full">
+            <div className="flex flex-row gap-3 text-lg/[1.3] font-medium tracking-[0.08em] tabular-nums">
+              <p>{footer.latitude}</p>
+              <p>{footer.city}</p>
+              <p>{footer.longitude}</p>
+            </div>
+            <div className="flex flex-row items-center gap-10">
+              <h5 className="font-display text-display">{footer.word1}</h5>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="w-35"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+                />
+              </svg>
+
+              <h5 className="font-display text-display">{footer.word2}</h5>
+            </div>
+            <h5 className="font-display text-display">{footer.word3}</h5>
+          </div>
+        </section>
+      </div>
+      <div className="relative ml-[calc(50%-50vw)] w-screen overflow-hidden">
+        <div className="relative z-10 mx-auto grid max-w-[120rem] gap-12 px-4 pt-20 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+          <FooterColumn label="Kontakt">
+            {footer.email && (
+              <a href={`mailto:${footer.email}`} className={cn('text-lead', linkClass)}>
+                {footer.email}
+              </a>
+            )}
+          </FooterColumn>
+          <FooterColumn label="Följ">
+            <ul className="flex flex-col gap-3">
+              {footer.socials?.map((social) => (
+                <li key={social.id}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {social.platform} <span className="text-muted">{social.handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </FooterColumn>
+          <FooterColumn label="Lokal tid">
+            <div className="text-lead">
+              <LocalTime place={footer.city} />
+            </div>
+          </FooterColumn>
+          <FooterColumn label={`© ${new Date().getFullYear()} L63 Media`}>
+            <a href="#" className={linkClass}>
+              Till toppen <span aria-hidden>↑</span>
+            </a>
+          </FooterColumn>
+        </div>
+
+        {/* Sized to the container's width so the wordmark spans it at any screen size */}
+        <div aria-hidden className="@container mx-auto max-w-[120rem] px-4 select-none sm:px-8">
+          <p className="mt-[-0.2em] mb-[-0.13em] text-center font-display text-[18cqi] leading-none font-bold whitespace-nowrap text-neutral-800 uppercase">
+            L63 Media
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+const linkClass = 'transition-colors hover:text-neutral-400'
+
+function FooterColumn({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-5">
+      <p className="text-label text-muted uppercase">{label}</p>
+      {children}
+    </div>
+  )
+}

@@ -12,8 +12,11 @@ const nextConfig: NextConfig = {
   sassOptions: {
     loadPaths: ['./node_modules/@payloadcms/ui/dist/scss/'],
   },
+
   images: {
-    // Lets next/image optimize files served by Payload's Media collection
+    // AVIF first: smaller files and less banding in dark gradients than WebP
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 95],
     localPatterns: [
       {
         pathname: '/api/media/file/**',
