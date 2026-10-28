@@ -18,17 +18,18 @@ export const Projects: CollectionConfig = {
       required: true,
     },
     {
-      name: 'btsVideo',
-      label: 'BTS video',
-      type: 'upload',
-      relationTo: 'video',
-    },
-    {
       name: 'video',
       type: 'upload',
       relationTo: 'video',
       required: true,
     },
+    {
+      name: 'btsVideo',
+      label: 'BTS video',
+      type: 'upload',
+      relationTo: 'video',
+    },
+
     // Generates a URL-friendly slug from `title`, e.g. "Volvo Summer Ad" -> "volvo-summer-ad"
     slugField(),
     {

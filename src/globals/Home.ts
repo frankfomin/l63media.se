@@ -76,6 +76,30 @@ export const Home: GlobalConfig = {
             },
           ],
         },
+        {
+          name: 'customers',
+          fields: [
+            {
+              name: 'heading',
+              type: 'text',
+              required: true,
+              defaultValue: 'Placeholder',
+            },
+            {
+              name: 'customerLogos',
+              label: 'Customer logos',
+              type: 'array',
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'logo',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
       ],
     },
   ],

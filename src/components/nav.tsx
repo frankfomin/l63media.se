@@ -7,7 +7,6 @@ export const dynamic = 'force-dynamic'
 export function Nav({ nav }: { nav: TNav }) {
   const menuText = 'Meny'
   return (
-    // Own view-transition-name keeps the nav out of the page snapshot, so it doesn't fade with pages
     <nav
       className="w-full fixed translate-x-1/2 right-1/2 z-50 flex items-center  justify-between py-6 px-8 "
       style={{ viewTransitionName: 'site-nav' }}

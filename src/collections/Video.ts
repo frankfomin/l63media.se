@@ -16,6 +16,12 @@ export const Video: CollectionConfig = {
       type: 'text',
       required: true,
     },
+
+    {
+      name: 'vertical',
+      type: 'checkbox',
+      defaultValue: false,
+    },
   ],
   upload: {
     mimeTypes: ['video/*'],

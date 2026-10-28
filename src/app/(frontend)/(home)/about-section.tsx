@@ -1,4 +1,5 @@
 import { Button } from '@/components/button'
+import { ImageAnimation } from '@/components/image-animation'
 import { PayloadImage } from '@/components/payload-image'
 import { Home } from '@/payload-types'
 import Link from 'next/link'
@@ -18,7 +19,9 @@ export function AboutSection({ about }: { about: Home['about'] }) {
       <div className="flex gap-10  mx-auto">
         {about.aboutImages?.map((img, i) => (
           <div className="flex-1" key={img.id}>
-            <PayloadImage className="" media={img.image} />
+            <ImageAnimation>
+              <PayloadImage className="" media={img.image} />
+            </ImageAnimation>
           </div>
         ))}
       </div>

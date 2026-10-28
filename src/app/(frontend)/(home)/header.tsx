@@ -1,3 +1,4 @@
+import { ImageAnimation } from '@/components/image-animation'
 import { PayloadImage } from '@/components/payload-image'
 import { Home } from '@/payload-types'
 

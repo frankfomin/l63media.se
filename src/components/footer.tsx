@@ -2,6 +2,8 @@ import { cn } from '@/lib/utils'
 import { Footer as TFooter } from '@/payload-types'
 import { LocalTime } from './local-time'
 import { PayloadImage } from './payload-image'
+import { Button } from './button'
+import { CopyButton } from './copy-button'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,6 +44,7 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
               <h5 className="font-display text-display">{footer.word2}</h5>
             </div>
             <h5 className="font-display text-display">{footer.word3}</h5>
+            <CopyButton value="kontakt@l63media.se" />
           </div>
         </section>
       </div>
@@ -82,9 +85,13 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
           </FooterColumn>
         </div>
 
-        {/* Sized to the container's width so the wordmark spans it at any screen size */}
-        <div aria-hidden className="@container mx-auto max-w-[120rem] px-4 select-none sm:px-8">
-          <p className="mt-[-0.2em] mb-[-0.13em] text-center font-display text-[18cqi] leading-none font-bold whitespace-nowrap text-neutral-800 uppercase">
+        {/* Flex centering, unlike text-center, keeps the wordmark centered when it's wider than the
+            container: it overflows equally on both sides instead of only off the right */}
+        <div
+          aria-hidden
+          className="@container mx-auto flex max-w-[120rem] justify-center px-4 select-none sm:px-8"
+        >
+          <p className="mt-[-0.2em] mb-[-0.13em] font-display text-[22cqi] leading-none font-bold whitespace-nowrap text-background/2 uppercase">
             L63 Media
           </p>
         </div>

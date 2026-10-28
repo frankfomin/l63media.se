@@ -140,8 +140,8 @@ export interface UserAuthOperations {
 export interface Project {
   id: number;
   title: string;
-  btsVideo?: (number | null) | Video;
   video: number | Video;
+  btsVideo?: (number | null) | Video;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -170,6 +170,7 @@ export interface Project {
 export interface Video {
   id: number;
   alt: string;
+  vertical?: boolean | null;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -341,8 +342,8 @@ export interface PayloadMigration {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
-  btsVideo?: T;
   video?: T;
+  btsVideo?: T;
   generateSlug?: T;
   slug?: T;
   coverImage?: T;
@@ -386,6 +387,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface VideoSelect<T extends boolean = true> {
   alt?: T;
+  vertical?: T;
   _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -509,6 +511,15 @@ export interface Home {
         }[]
       | null;
   };
+  customers: {
+    heading: string;
+    customerLogos?:
+      | {
+          image: number | Logo;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -589,6 +600,17 @@ export interface HomeSelect<T extends boolean = true> {
         subtitle?: T;
         bio?: T;
         aboutImages?:
+          | T
+          | {
+              image?: T;
+              id?: T;
+            };
+      };
+  customers?:
+    | T
+    | {
+        heading?: T;
+        customerLogos?:
           | T
           | {
               image?: T;

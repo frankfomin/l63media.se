@@ -8,6 +8,7 @@ import { Header } from './header'
 import { AboutSection } from './about-section'
 import { Button } from '@/components/button'
 import { PageTransition } from '@/components/page-transition'
+import { CustomerSection } from './customer-section'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,6 +38,7 @@ export default async function HomePage() {
         )}
 
         <AboutSection about={home.about} />
+        <CustomerSection customers={home.customers} />
       </main>
     </PageTransition>
   )
