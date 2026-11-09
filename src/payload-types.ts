@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     projects: Project;
+    'project-category': ProjectCategory;
     media: Media;
     video: Video;
     logo: Logo;
@@ -77,9 +78,14 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    'project-category': {
+      projects: 'projects';
+    };
+  };
   collectionsSelect: {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'project-category': ProjectCategorySelect<false> | ProjectCategorySelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     video: VideoSelect<false> | VideoSelect<true>;
     logo: LogoSelect<false> | LogoSelect<true>;
@@ -140,6 +146,7 @@ export interface UserAuthOperations {
 export interface Project {
   id: number;
   title: string;
+  category: (number | ProjectCategory)[];
   video: number | Video;
   btsVideo?: (number | null) | Video;
   /**
@@ -163,6 +170,27 @@ export interface Project {
           }
       )[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-category".
+ */
+export interface ProjectCategory {
+  id: number;
+  category?: string | null;
+  label?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug?: string | null;
+  projects?: {
+    docs?: (number | Project)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -286,6 +314,10 @@ export interface PayloadLockedDocument {
         value: number | Project;
       } | null)
     | ({
+        relationTo: 'project-category';
+        value: number | ProjectCategory;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -349,12 +381,26 @@ export interface PayloadMigration {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
+  category?: T;
   video?: T;
   btsVideo?: T;
   generateSlug?: T;
   slug?: T;
   coverImage?: T;
   gallery?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-category_select".
+ */
+export interface ProjectCategorySelect<T extends boolean = true> {
+  category?: T;
+  label?: T;
+  generateSlug?: T;
+  slug?: T;
+  projects?: T;
   updatedAt?: T;
   createdAt?: T;
 }

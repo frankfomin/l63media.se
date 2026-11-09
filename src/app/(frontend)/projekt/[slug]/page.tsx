@@ -22,14 +22,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     collection: 'projects',
     sort: 'createdAt',
     pagination: false,
-    // 2 reaches the posters of the videos inside `video` and `gallery`
     depth: 2,
   })
   const index = projects.findIndex((p) => p.slug === slug)
   if (index === -1) notFound()
   const project = projects[index]
 
-  // Starts with the project after this one and wraps around, so the first card is the "next" one
   const otherProjects = [...projects.slice(index + 1), ...projects.slice(0, index)]
 
   const { video, coverImage, btsVideo, gallery } = project
@@ -69,7 +67,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Carousel opts={{ align: 'start' }} className="w-full">
               <CarouselContent>
                 {otherProjects.map((p) => (
-                  // basis-auto: each slide is as wide as its image, which is sized by the screen height
                   <CarouselItem key={p.id} className="basis-auto">
                     <Link href={`/projekt/${p.slug}`} aria-label={p.title} className="block">
                       <PayloadImage

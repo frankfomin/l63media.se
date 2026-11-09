@@ -4,18 +4,22 @@ import { slugField } from 'payload'
 export const Projects: CollectionConfig = {
   slug: 'projects',
   access: {
-    // Projects are public on the website; creating/editing still requires login
     read: () => true,
   },
-  admin: {
-    useAsTitle: 'title',
-    defaultColumns: ['title', 'updatedAt'],
-  },
+  admin: { useAsTitle: 'title' },
+
   fields: [
     {
       name: 'title',
       type: 'text',
       required: true,
+    },
+    {
+      name: 'category',
+      type: 'relationship',
+      hasMany: true,
+      required: true,
+      relationTo: 'project-category',
     },
     {
       name: 'video',
@@ -29,8 +33,6 @@ export const Projects: CollectionConfig = {
       type: 'upload',
       relationTo: 'video',
     },
-
-    // Generates a URL-friendly slug from `title`, e.g. "Volvo Summer Ad" -> "volvo-summer-ad"
     slugField(),
     {
       name: 'coverImage',
