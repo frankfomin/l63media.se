@@ -15,7 +15,11 @@ export function CustomerSection({ customers }: { customers: Home['customers'] })
       <h4 className="font-display text-center text-h1 uppercase">{customers.heading}</h4>
       <div className="flex flex-row gap-10 flex-wrap justify-center items-center">
         {customers.customerLogos?.map((img, i) => (
-          <PayloadImage className="flex-1 w-20 h-20 object-contain" media={img.image} />
+          <PayloadImage
+            key={img.id}
+            className="flex-1 w-20 h-20 object-contain"
+            media={img.image}
+          />
         ))}
       </div>
     </section>

@@ -1,84 +1,149 @@
 'use client'
 
 import { Button } from '@/components/button'
-import { ImageAnimation } from '@/components/image-animation'
 import { cn } from '@/lib/utils'
-import { Video } from '@/payload-types'
-import { useRef, useState } from 'react'
+import { claimSound, isVertical, videoRatio } from '@/lib/video'
+import type { Media, Video } from '@/payload-types'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
+
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = matchMedia(reducedMotionQuery)
+      query.addEventListener('change', onChange)
+      return () => query.removeEventListener('change', onChange)
+    },
+    () => matchMedia(reducedMotionQuery).matches,
+    () => false,
+  )
+}
+
+const urlOf = (media: number | Media | null | undefined) =>
+  typeof media === 'object' ? (media?.url ?? undefined) : undefined
+
+/**
+ * Loops muted while on screen (the BTS video if there is one, otherwise the video itself) and
+ * restarts from the beginning with sound when the play button is clicked.
+ */
 export function VideoPlayer({
   video,
   btsVideo,
+  poster,
 }: {
   video: Video | undefined
-  btsVideo: Video | undefined
+  btsVideo?: Video
+  // Overrides the video's own poster, e.g. with the project's cover image
+  poster?: number | Media | null
 }) {
   const [playing, setPlaying] = useState(false)
+  const reducedMotion = useReducedMotion()
+  const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const btsRef = useRef<HTMLVideoElement>(null)
+
+  const showBts = Boolean(btsVideo?.url) && !playing && !reducedMotion
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+    const preview = showBts ? btsRef.current : videoRef.current
+
+    // Threshold 0: "out of view" means fully off screen, so a half-visible video keeps playing
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        preview?.pause()
+        // Paused rather than muted, and left paused: picking it up again is the visitor's call
+        videoRef.current?.pause()
+      } else if (!playing && !reducedMotion && preview) {
+        preview.muted = true
+        preview.play().catch(() => {})
+      }
+    })
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [playing, reducedMotion, showBts])
 
   if (!video?.url) return null
 
+  const ratio = videoRatio(video)
+
+  // play() has to run inside the click handler: browsers only allow sound when playback starts
+  // from a user gesture
   const play = () => {
+    const element = videoRef.current
+    if (!element) return
+    btsRef.current?.pause()
+    element.currentTime = 0
+    element.muted = false
+    element.loop = false
+    claimSound(element)
     setPlaying(true)
-    videoRef.current?.play().catch(() => {})
+    element.play().catch(() => {})
   }
 
   return (
-    <ImageAnimation>
-      <div
-        className={cn(
-          'relative mx-auto w-full overflow-hidden rounded-3xl',
-          video.vertical ? 'aspect-9/16 max-w-[calc(80svh*9/16)]' : 'aspect-video',
-        )}
-      >
-        <video
-          ref={videoRef}
-          src={video.url}
-          controls={playing}
-          playsInline
-          preload="metadata"
-          className={cn(
-            'absolute inset-0 size-full object-cover',
-            btsVideo?.url && !playing && 'opacity-0',
+    <div
+      ref={containerRef}
+      className="relative mx-auto w-full overflow-hidden rounded-3xl"
+      style={{
+        aspectRatio: ratio,
+        // Vertical videos are capped by height so they fit the screen
+        maxWidth: isVertical(video) ? `calc(80svh * ${ratio})` : undefined,
+      }}
+    >
+      <video
+        ref={videoRef}
+        src={video.url}
+        poster={urlOf(poster) ?? urlOf(video.poster)}
+        controls={playing}
+        muted={!playing}
+        loop={!playing}
+        playsInline
+        preload="none"
+        // Resuming from the native controls takes the sound back too
+        onPlay={(e) => playing && claimSound(e.currentTarget)}
+        className={cn('absolute inset-0 size-full object-cover', showBts && 'opacity-0')}
+      />
+      {!playing && (
+        <>
+          {showBts && (
+            <video
+              ref={btsRef}
+              src={btsVideo!.url!}
+              poster={urlOf(btsVideo!.poster)}
+              muted
+              loop
+              playsInline
+              preload="none"
+              className="absolute inset-0 size-full object-cover opacity-60"
+            />
           )}
-        />
-        {!playing && (
-          <>
-            {btsVideo?.url && (
-              <video
-                src={btsVideo.url}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="absolute inset-0 size-full object-cover opacity-60"
-              />
-            )}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Button
-                size="icon-lg"
-                aria-label="Spela upp video"
-                className="w-20 h-20 border-2 rounded-full backdrop-blur-3xl bg-foreground/40"
-                onClick={play}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Button
+              size="icon-lg"
+              aria-label="Spela upp video"
+              className="w-20 h-20 border-2 rounded-full backdrop-blur-3xl bg-foreground/40"
+              onClick={play}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                className="size-8 stroke-2"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  className="size-8 stroke-2"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
-                  />
-                </svg>
-              </Button>
-            </div>
-          </>
-        )}
-      </div>
-    </ImageAnimation>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+                />
+              </svg>
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
   )
 }

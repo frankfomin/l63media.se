@@ -18,9 +18,9 @@ export function TextAnimation({ children }: { children: React.ReactNode }) {
           gsap.set(self.masks, { overflow: 'visible', clipPath: 'inset(-0.8em)' })
           return gsap.from(self.chars, {
             yPercent: 150,
-            duration: 0.8,
+            duration: 0.5,
             ease: 'circ.out',
-            stagger: { amount: 0.6 },
+            stagger: { amount: 0.5 },
           })
         },
       })

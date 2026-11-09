@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { transcodeVideo } from '../hooks/transcodeVideo'
+import { deleteAutomaticPoster, deleteReplacedPoster } from '../hooks/videoPoster'
 
 export const Video: CollectionConfig = {
   slug: 'video',
@@ -9,6 +10,8 @@ export const Video: CollectionConfig = {
   },
   hooks: {
     beforeOperation: [transcodeVideo],
+    afterChange: [deleteReplacedPoster],
+    afterDelete: [deleteAutomaticPoster],
   },
   fields: [
     {
@@ -16,11 +19,14 @@ export const Video: CollectionConfig = {
       type: 'text',
       required: true,
     },
-
     {
-      name: 'vertical',
-      type: 'checkbox',
-      defaultValue: false,
+      name: 'poster',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        position: 'sidebar',
+        description: "Generated from the video on upload. Replace it if the frame doesn't fit.",
+      },
     },
   ],
   upload: {

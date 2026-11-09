@@ -148,17 +148,20 @@ export interface Project {
   generateSlug?: boolean | null;
   slug: string;
   coverImage: number | Media;
-  otherImages?:
-    | {
-        image: number | Media;
-        id?: string | null;
-      }[]
-    | null;
-  otherVideos?:
-    | {
-        video: number | Video;
-        id?: string | null;
-      }[]
+  /**
+   * Images and videos shown below the main video, in this order
+   */
+  gallery?:
+    | (
+        | {
+            relationTo: 'media';
+            value: number | Media;
+          }
+        | {
+            relationTo: 'video';
+            value: number | Video;
+          }
+      )[]
     | null;
   updatedAt: string;
   createdAt: string;
@@ -170,7 +173,10 @@ export interface Project {
 export interface Video {
   id: number;
   alt: string;
-  vertical?: boolean | null;
+  /**
+   * Generated from the video on upload. Replace it if the frame doesn't fit.
+   */
+  poster?: (number | null) | Media;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -191,6 +197,7 @@ export interface Video {
 export interface Media {
   id: number;
   alt: string;
+  autoPoster?: boolean | null;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -347,18 +354,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   coverImage?: T;
-  otherImages?:
-    | T
-    | {
-        image?: T;
-        id?: T;
-      };
-  otherVideos?:
-    | T
-    | {
-        video?: T;
-        id?: T;
-      };
+  gallery?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -368,6 +364,7 @@ export interface ProjectsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  autoPoster?: T;
   _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -387,7 +384,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface VideoSelect<T extends boolean = true> {
   alt?: T;
-  vertical?: T;
+  poster?: T;
   _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -545,6 +542,11 @@ export interface Nav {
   id: number;
   nav: {
     logo: number | Logo;
+    links: {
+      link: '/' | '/om-mig' | '/alla-projekt' | '/galleriet';
+      label: string;
+      id?: string | null;
+    }[];
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -644,6 +646,13 @@ export interface NavSelect<T extends boolean = true> {
     | T
     | {
         logo?: T;
+        links?:
+          | T
+          | {
+              link?: T;
+              label?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;

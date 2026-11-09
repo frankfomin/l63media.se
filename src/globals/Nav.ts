@@ -17,6 +17,30 @@ export const Nav: GlobalConfig = {
               relationTo: 'logo',
               required: true,
             },
+            {
+              name: 'links',
+              type: 'array',
+              required: true,
+              fields: [
+                {
+                  name: 'link',
+                  type: 'select',
+                  required: true,
+                  options: [
+                    { label: 'Hem', value: '/' },
+                    { label: 'Om mig', value: '/om-mig' },
+                    { label: 'Alla projekt', value: '/alla-projekt' },
+                    { label: 'Galleriet', value: '/galleriet' },
+                  ],
+                },
+
+                {
+                  name: 'label',
+                  type: 'text',
+                  required: true,
+                },
+              ],
+            },
           ],
         },
       ],

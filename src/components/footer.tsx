@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 export function Footer({ footer }: { footer: TFooter['footer'] }) {
   return (
-    <footer className="max-w-[120rem] mx-auto px-4">
+    <footer className="max-w-[120rem] mx-auto px-4 pt-100">
       <div className="relative h-screen">
         <PayloadImage
           quality={95}
@@ -18,21 +18,21 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
         />
 
         <section className="uppercase h-full flex-1 pb-30">
-          <div className="flex flex-col gap-5 pt-30 items-center h-full">
-            <div className="flex flex-row gap-3 text-lg/[1.3] font-medium tracking-[0.08em] tabular-nums">
+          <div className="flex flex-col gap-5 pt-50 sm:pt-30 items-center h-full">
+            <div className="flex flex-row gap-2 text-body sm:text-lead">
               <p>{footer.latitude}</p>
               <p>{footer.city}</p>
               <p>{footer.longitude}</p>
             </div>
-            <div className="flex flex-row items-center gap-10">
-              <h5 className="font-display text-display">{footer.word1}</h5>
+            <div className="flex flex-row items-center gap-5 sm:gap-10">
+              <h5 className="text-h1 sm:text-display font-display">{footer.word1}</h5>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-35"
+                className="w-20 sm:w-35"
               >
                 <path
                   strokeLinecap="round"
@@ -41,9 +41,9 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
                 />
               </svg>
 
-              <h5 className="font-display text-display">{footer.word2}</h5>
+              <h5 className="text-h1 sm:text-display font-display">{footer.word2}</h5>
             </div>
-            <h5 className="font-display text-display">{footer.word3}</h5>
+            <h5 className="text-h1 sm:text-display font-display">{footer.word3}</h5>
             <CopyButton value="kontakt@l63media.se" />
           </div>
         </section>

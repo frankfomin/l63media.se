@@ -12,6 +12,12 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    {
+      // Set on posters generated from a video, so they are deleted along with it
+      name: 'autoPoster',
+      type: 'checkbox',
+      admin: { hidden: true },
+    },
   ],
   upload: {
     mimeTypes: ['image/*'],

@@ -16,11 +16,11 @@ export function AboutSection({ about }: { about: Home['about'] }) {
         <h4 className="font-display text-h1 uppercase">{about.heading}</h4>
       </div>
       <p className="text-center text-lead">{about.bio}</p>
-      <div className="flex gap-10  mx-auto">
+      <div className="grid gap-5 sm:grid-flow-col sm:auto-cols-fr">
         {about.aboutImages?.map((img, i) => (
-          <div className="flex-1" key={img.id}>
+          <div className="" key={img.id}>
             <ImageAnimation>
-              <PayloadImage className="" media={img.image} />
+              <PayloadImage className="w-full" media={img.image} />
             </ImageAnimation>
           </div>
         ))}

@@ -40,30 +40,14 @@ export const Projects: CollectionConfig = {
       required: true,
     },
     {
-      name: 'otherImages',
-      label: 'Other images',
-      type: 'array',
-      fields: [
-        {
-          name: 'image',
-          type: 'upload',
-          relationTo: 'media',
-          required: true,
-        },
-      ],
-    },
-    {
-      name: 'otherVideos',
-      label: 'Other videos',
-      type: 'array',
-      fields: [
-        {
-          name: 'video',
-          type: 'upload',
-          relationTo: 'video',
-          required: true,
-        },
-      ],
+      name: 'gallery',
+      label: 'Gallery',
+      type: 'upload',
+      relationTo: ['media', 'video'],
+      hasMany: true,
+      admin: {
+        description: 'Images and videos shown below the main video, in this order',
+      },
     },
   ],
 }
