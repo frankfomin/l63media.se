@@ -38,13 +38,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <PageTransition>
-      <main
-        className={cn(
-          'max-w-[120rem] w-full mx-auto pt-6 flex flex-col gap-40',
-          !vertical && 'pt-40',
-        )}
-      >
-        <header className="min-h-screen flex flex-col gap-5 px-4">
+      <main className={cn('pt-6 flex flex-col gap-40', !vertical && 'pt-40')}>
+        <header className="max-w-[120rem] w-full mx-auto flex flex-col gap-5 px-4">
           <TextAnimation>
             <h1
               className={cn(

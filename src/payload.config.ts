@@ -16,6 +16,7 @@ import { Video } from './collections/Video'
 import { Logo } from './collections/Logo'
 import { Footer } from './globals/Footer'
 import { ProjectCategory } from './collections/ProjectCategory'
+import { Gallery } from './globals/Gallery'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -39,7 +40,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  globals: [Home, About, Nav, Footer],
+  globals: [Home, About, Nav, Footer, Gallery],
   collections: [Projects, ProjectCategory, Media, Video, Logo, Users],
   editor: lexicalEditor(),
   db: postgresAdapter({

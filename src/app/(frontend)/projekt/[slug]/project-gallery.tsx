@@ -26,7 +26,7 @@ export function ProjectGallery({ gallery }: { gallery: Project['gallery'] }) {
   if (items.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-10">
+    <section className="flex flex-col gap-10 px-6">
       <Carousel
         opts={{
           align: items.length === 1 ? 'center' : 'start',
@@ -38,7 +38,9 @@ export function ProjectGallery({ gallery }: { gallery: Project['gallery'] }) {
             <CarouselItem
               key={item.media.id}
               className={
-                isVertical(item.media) ? 'basis-1/3 lg:basis-1/3' : 'basis-5/6 lg:basis-1/2'
+                isVertical(item.media)
+                  ? 'basis-3/4 lg:basis-1/3 xl:flex-1'
+                  : 'basis-5/6 lg:basis-1/2 xl:basis-1/3 '
               }
             >
               <div className="flex">

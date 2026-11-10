@@ -65,24 +65,24 @@ export function NavSlideDown({ links }: { links: Nav['nav']['links'] }) {
         ref={navRef}
         id={navId}
         aria-label="Huvudmeny"
-        // Closed means out of the way right away, even while the fade-out is still running:
-        // inert lets clicks through to the page behind and removes the links from Tab and screen
-        // readers. visibility is handled by the animation
+
         inert={!open}
         style={{ visibility: 'hidden' }}
         className="absolute inset-0 h-screen w-full overflow-hidden"
       >
         <div className="nav-circle absolute left-1/2 top-[-10%] aspect-square w-[250vmax] rounded-full bg-foreground" />
-        <div className="relative flex flex-col gap-5 justify-center h-full">
-          {links.map((link, i) => (
-            <NavMenuLink
-              key={link.id}
-              href={link.link}
-              label={link.label}
-              onClick={() => closeMenu(false)}
-              onRollIn={() => rollIn(i)}
-            />
-          ))}
+        <div className="relative flex flex-col justify-center items-center h-full">
+          <div className="relative flex flex-col gap-5">
+            {links.map((link, i) => (
+              <NavMenuLink
+                key={link.id}
+                href={link.link}
+                label={link.label}
+                onClick={() => closeMenu(false)}
+                onRollIn={() => rollIn(i)}
+              />
+            ))}
+          </div>
         </div>
       </nav>
     </div>
