@@ -86,7 +86,7 @@ export function VideoPlayer({
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto w-full overflow-hidden rounded-3xl"
+      className="relative mx-auto w-full overflow-hidden rounded-md"
       style={{
         aspectRatio: ratio,
         // Vertical videos are capped by height so they fit the screen

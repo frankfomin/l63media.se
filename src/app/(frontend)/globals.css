@@ -18,6 +18,11 @@
   --text-display--letter-spacing: -0.01em;
   --text-display--font-weight: 900;
 
+  --text-test: clamp(3rem, 2rem + 5vw, 7.5rem);
+  --text-test--line-height: 0.92;
+  --text-test--letter-spacing: -0.01em;
+  --text-test--font-weight: 800;
+
   --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
   --text-h1--line-height: 0.95;
   --text-h1--font-weight: 700;

@@ -26,14 +26,14 @@ export function ProjectGallery({ gallery }: { gallery: Project['gallery'] }) {
   if (items.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-10 px-6">
+    <section className="flex flex-col gap-10">
       <Carousel
         opts={{
           align: items.length === 1 ? 'center' : 'start',
         }}
         className="w-full"
       >
-        <CarouselContent className="">
+        <CarouselContent className="px-6">
           {items.map((item) => (
             <CarouselItem
               key={item.media.id}

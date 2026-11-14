@@ -12,6 +12,8 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
     <footer className="max-w-[120rem] mx-auto px-4 pt-100">
       <div className="relative h-screen">
         <PayloadImage
+          style={{ objectPosition: '0% 0%' }}
+
           quality={95}
           className="absolute object-cover rounded-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-full w-full -z-50"
           media={footer.bgImage}

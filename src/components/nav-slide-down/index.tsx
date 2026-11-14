@@ -49,7 +49,7 @@ export function NavSlideDown({ links }: { links: Nav['nav']['links'] }) {
         aria-controls={navId}
         // Otherwise the separate letters would be read out one by one
         aria-label={open ? 'Stäng meny' : 'Öppna meny'}
-        className="relative z-50 flex flex-col items-center hover:cursor-pointer select-none"
+        className="relative z-40 flex flex-col items-center hover:cursor-pointer select-none"
       >
         {menuText.split('').map((c) => (
           <span
@@ -68,7 +68,7 @@ export function NavSlideDown({ links }: { links: Nav['nav']['links'] }) {
 
         inert={!open}
         style={{ visibility: 'hidden' }}
-        className="absolute inset-0 h-screen w-full overflow-hidden"
+        className="absolute inset-0 h-screen w-full overflow-hidden z-30"
       >
         <div className="nav-circle absolute left-1/2 top-[-10%] aspect-square w-[250vmax] rounded-full bg-foreground" />
         <div className="relative flex flex-col justify-center items-center h-full">

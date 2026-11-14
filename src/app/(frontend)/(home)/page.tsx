@@ -22,17 +22,17 @@ export default async function HomePage() {
       <main className="max-w-[120rem] w-full mx-auto px-4 flex flex-col gap-40">
         <Header hero={home.hero} />
         <section className="min-h-screen flex flex-col gap-5">
-          <h2 className="text-h1 uppercase text-center">För skapandets skull</h2>
+          <h2 className="text-test uppercase text-center">För skapandets skull</h2>
 
-          <div className="flex flex-row justify-center gap-10">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="aspect-square flex-1 bg-gray-800" />
-            ))}
+          <div className="flex flex-row justify-center">
+            <div className="aspect-square flex-1 bg-gray-700 rounded-l-3xl" />
+            <div className="aspect-square flex-1 bg-gray-500" />
+            <div className="aspect-square flex-1 bg-gray-300 rounded-r-xl" />
           </div>
         </section>
         {projects.length > 0 && (
           <section className="flex flex-col gap-10">
-            <h3 className="text-h1 uppercase text-center">Tidigare projekt</h3>
+            <h3 className="text-test uppercase text-center">Tidigare projekt</h3>
             <ProjectCarousel projects={projects} />
           </section>
         )}

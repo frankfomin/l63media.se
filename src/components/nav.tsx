@@ -14,7 +14,7 @@ export function Nav({ nav }: { nav: TNav }) {
       <aside className="flex items-center gap-1">
         <Link href="/">
           <PayloadImage
-            className="aspect-square hover:cursor-pointer object-contain w-15"
+            className="aspect-square hover:cursor-pointer object-contain w-15 z-50"
             media={nav.nav.logo}
           />
         </Link>

@@ -4,7 +4,8 @@ import { Home } from '@/payload-types'
 
 export function Header({ hero }: { hero: Home['hero'] }) {
   return (
-    <header className="relative min-h-screen py-10">
+    // mt-4 + 2rem off the height mirrors the project hero's p-4 frame within one viewport
+    <header className="relative mt-4 min-h-[calc(100svh-2rem)] py-10 overflow-hidden rounded-md">
       {/* Tracking also pads after the last letter; matching left padding keeps the name centered */}
       <h1 className="flex flex-row justify-center gap-10 pl-[0.6em] text-h3 font-semibold tracking-[0.6em]">
         <span>Adam</span>
@@ -21,7 +22,9 @@ export function Header({ hero }: { hero: Home['hero'] }) {
         media={hero.bgImage}
         preload
         quality={95}
-        className="object-cover -z-50 absolute inset-0 size-full"
+        // Passed via style: PayloadImage sets an inline focal-point objectPosition that would override a class
+        style={{ objectPosition: '0% 0%' }}
+        className="object-cover -z-50 absolute rounded-none inset-0 size-full"
       />
     </header>
   )

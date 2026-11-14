@@ -148,15 +148,33 @@ export interface UserAuthOperations {
 export interface Project {
   id: number;
   title: string;
+  services?: string | null;
+  description?: string | null;
+  coverImage: number | Media;
+  bgContent:
+    | {
+        relationTo: 'media';
+        value: number | Media;
+      }
+    | {
+        relationTo: 'video';
+        value: number | Video;
+      };
+  customer?: string | null;
   category: (number | ProjectCategory)[];
-  video: number | Video;
+  videos?:
+    | {
+        video?: (number | null) | Video;
+        id?: string | null;
+      }[]
+    | null;
+  'video-temp': number | Video;
   btsVideo?: (number | null) | Video;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
-  coverImage: number | Media;
   /**
    * Images and videos shown below the main video, in this order
    */
@@ -174,51 +192,6 @@ export interface Project {
     | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "project-category".
- */
-export interface ProjectCategory {
-  id: number;
-  category?: string | null;
-  label?: string | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug?: string | null;
-  projects?: {
-    docs?: (number | Project)[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "video".
- */
-export interface Video {
-  id: number;
-  alt: string;
-  /**
-   * Generated from the video on upload. Replace it if the frame doesn't fit.
-   */
-  poster?: (number | null) | Media;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -240,6 +213,55 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "video".
+ */
+export interface Video {
+  id: number;
+  alt: string;
+  /**
+   * Video prerolls before video is played
+   */
+  preRoll?: (number | null) | Video;
+  /**
+   * Generated from the video on upload. Replace it if the frame doesn't fit.
+   */
+  poster?: (number | null) | Media;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-category".
+ */
+export interface ProjectCategory {
+  id: number;
+  category?: string | null;
+  label?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug?: string | null;
+  projects?: {
+    docs?: (number | Project)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -383,12 +405,22 @@ export interface PayloadMigration {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
+  services?: T;
+  description?: T;
+  coverImage?: T;
+  bgContent?: T;
+  customer?: T;
   category?: T;
-  video?: T;
+  videos?:
+    | T
+    | {
+        video?: T;
+        id?: T;
+      };
+  'video-temp'?: T;
   btsVideo?: T;
   generateSlug?: T;
   slug?: T;
-  coverImage?: T;
   gallery?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -432,6 +464,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface VideoSelect<T extends boolean = true> {
   alt?: T;
+  preRoll?: T;
   poster?: T;
   _objectKey?: T;
   updatedAt?: T;

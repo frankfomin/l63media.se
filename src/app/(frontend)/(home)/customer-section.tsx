@@ -7,7 +7,7 @@ import Link from 'next/link'
 export function CustomerSection({ customers }: { customers: Home['customers'] }) {
   return (
     <section
-      className="flex flex-col gap-10 min-h-screen"
+      className="flex flex-col gap-10"
       role="region"
       aria-roledescription="Customer logos"
       aria-label="Customers of L63 media"

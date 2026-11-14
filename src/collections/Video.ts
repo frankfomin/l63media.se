@@ -20,6 +20,15 @@ export const Video: CollectionConfig = {
       required: true,
     },
     {
+      name: 'preRoll',
+      label: 'Pre roll video',
+      admin: {
+        description: 'Video prerolls before video is played',
+      },
+      type: 'upload',
+      relationTo: 'video',
+    },
+    {
       name: 'poster',
       type: 'upload',
       relationTo: 'media',

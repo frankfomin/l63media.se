@@ -18,7 +18,7 @@ export function PayloadImage({ media, alt, fill, style, className, ...props }: P
       alt={alt ?? media.alt}
       fill={fill}
       quality={95}
-      className={cn('rounded-3xl', className)}
+      className={cn('rounded-md', className)}
       // next/image needs either `fill` or explicit dimensions
       {...(!fill && { width: media.width ?? 1200, height: media.height ?? 800 })}
       // Keep the focal point set in the admin in frame when object-cover crops the image

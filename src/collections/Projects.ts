@@ -15,6 +15,33 @@ export const Projects: CollectionConfig = {
       required: true,
     },
     {
+      name: 'services',
+      type: 'text',
+    },
+    {
+      name: 'description',
+      type: 'textarea',
+    },
+    {
+      name: 'coverImage',
+      label: 'Cover image',
+      type: 'upload',
+      relationTo: 'media',
+      required: true,
+    },
+    {
+      name: 'bgContent',
+      label: 'Background content',
+      required: true,
+      type: 'upload',
+      relationTo: ['media', 'video'],
+    },
+    {
+      name: 'customer',
+      type: 'text',
+      defaultValue: 'Kund',
+    },
+    {
       name: 'category',
       type: 'relationship',
       hasMany: true,
@@ -22,7 +49,19 @@ export const Projects: CollectionConfig = {
       relationTo: 'project-category',
     },
     {
-      name: 'video',
+      name: 'videos',
+      label: 'Main videos',
+      type: 'array',
+      fields: [
+        {
+          name: 'video',
+          type: 'upload',
+          relationTo: 'video',
+        },
+      ],
+    },
+    {
+      name: 'video-temp',
       type: 'upload',
       relationTo: 'video',
       required: true,
@@ -33,14 +72,8 @@ export const Projects: CollectionConfig = {
       type: 'upload',
       relationTo: 'video',
     },
+
     slugField(),
-    {
-      name: 'coverImage',
-      label: 'Cover image',
-      type: 'upload',
-      relationTo: 'media',
-      required: true,
-    },
     {
       name: 'gallery',
       label: 'Gallery',
