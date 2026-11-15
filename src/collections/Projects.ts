@@ -23,8 +23,8 @@ export const Projects: CollectionConfig = {
       type: 'textarea',
     },
     {
-      name: 'coverImage',
-      label: 'Cover image',
+      name: 'posterImage',
+      label: 'Poster image',
       type: 'upload',
       relationTo: 'media',
       required: true,
@@ -42,6 +42,11 @@ export const Projects: CollectionConfig = {
       defaultValue: 'Kund',
     },
     {
+      name: 'year',
+      type: 'text',
+      defaultValue: '2026',
+    },
+    {
       name: 'category',
       type: 'relationship',
       hasMany: true,
@@ -49,30 +54,21 @@ export const Projects: CollectionConfig = {
       relationTo: 'project-category',
     },
     {
-      name: 'videos',
-      label: 'Main videos',
+      name: 'media',
+      label: 'Main media',
       type: 'array',
+      admin: {
+        description: 'Add a video or an image per row',
+      },
       fields: [
         {
-          name: 'video',
+          name: 'media',
+          label: 'Media',
           type: 'upload',
-          relationTo: 'video',
+          relationTo: ['video', 'media'],
         },
       ],
     },
-    {
-      name: 'video-temp',
-      type: 'upload',
-      relationTo: 'video',
-      required: true,
-    },
-    {
-      name: 'btsVideo',
-      label: 'BTS video',
-      type: 'upload',
-      relationTo: 'video',
-    },
-
     slugField(),
     {
       name: 'gallery',

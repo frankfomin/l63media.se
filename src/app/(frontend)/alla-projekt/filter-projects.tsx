@@ -63,17 +63,17 @@ export function FilterProjects({
   return (
     <div className="flex flex-col gap-10">
       <header className="flex flex-col gap-6">
-        <h1 className="text-display uppercase overflow-hidden">
+        <h1 className="text-h1 sm:text-display uppercase overflow-hidden">
           <TextAnimation>Alla projekt</TextAnimation>
         </h1>
-        <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap gap-3 sm:gap-5">
           <Button
             onClick={() => changeFilter(null)}
             aria-pressed={activeCategory === null}
             className="uppercase"
           >
             All
-            <span className="text-background/40 text-sm">{projects.length}</span>
+            <span className="text-muted text-sm">{projects.length}</span>
           </Button>
           {categories.map((c) => {
             const count = projects.filter((p) => categoryIds(p).includes(c.id)).length
@@ -88,7 +88,7 @@ export function FilterProjects({
                 className="uppercase"
               >
                 {c.label}
-                <span className="text-background/40 text-sm">{count}</span>
+                <span className="text-muted text-sm">{count}</span>
               </Button>
             )
           })}
@@ -96,7 +96,7 @@ export function FilterProjects({
       </header>
       <section
         ref={gridRef}
-        className="grid grid-cols-2 lg:grid-cols-3 items-start gap-x-4 gap-y-10"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-x-4 gap-y-10"
       >
         {activeProjects.map((p) => {
           const tags = categoryIds(p)
@@ -110,12 +110,12 @@ export function FilterProjects({
               className="project-card flex flex-col gap-3"
             >
               <PayloadImage
-                media={p.coverImage}
+                media={p.posterImage}
                 sizes="(min-width: 1024px) 33vw, 50vw"
                 className="w-full h-auto object-contain"
               />
               <div className="flex flex-col gap-2">
-                <h3 className="text-h4 uppercase">{p.title}</h3>
+                <h2 className="text-h4 uppercase">{p.title}</h2>
                 {tags.length > 0 && (
                   <ul className="flex flex-wrap gap-2">
                     {tags.map((tag) => (

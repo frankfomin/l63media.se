@@ -39,6 +39,10 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // Dev server only: lets a phone on the same network load the page's scripts at the computer's
+  // LAN address (e.g. 192.168.1.157:3000). Without it Next blocks them with a 403, so nothing
+  // client-side runs: the menu, carousels and image reveals all stay dead
+  allowedDevOrigins: ['192.168.*.*', '10.*.*.*', '*.local'],
   turbopack: {
     root: path.resolve(dirname),
   },

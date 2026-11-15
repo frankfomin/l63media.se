@@ -8,13 +8,13 @@ export const dynamic = 'force-dynamic'
 export function Nav({ nav }: { nav: TNav }) {
   return (
     <nav
-      className="w-full fixed translate-x-1/2 right-1/2 z-50 flex items-center  justify-between py-6 px-8 "
+      className="w-full fixed translate-x-1/2 right-1/2 z-50 flex items-center justify-between p-2 sm:p-6"
       style={{ viewTransitionName: 'site-nav' }}
     >
-      <aside className="flex items-center gap-1">
+      <aside className="flex flex-row justify-start">
         <Link href="/">
           <PayloadImage
-            className="aspect-square hover:cursor-pointer object-contain w-15 z-50"
+            className="hover:cursor-pointer object-contain w-auto h-10 sm:h-15 z-50 rounded-none"
             media={nav.nav.logo}
           />
         </Link>

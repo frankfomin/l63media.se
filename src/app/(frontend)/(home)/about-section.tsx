@@ -7,16 +7,16 @@ import Link from 'next/link'
 export function AboutSection({ about }: { about: Home['about'] }) {
   return (
     <section
-      className="flex flex-col gap-10 min-h-screen"
+      className="flex flex-col gap-10 sm:min-h-screen px-2 sm:px-6"
       role="region"
       aria-roledescription="about"
       aria-label="About Adam Lindsköld"
     >
       <div className="text-center flex flex-col gap-2">
-        <h4 className="font-display text-h1 uppercase">{about.heading}</h4>
+        <h2 className="text-h1 uppercase">{about.heading}</h2>
       </div>
-      <p className="text-center text-lead">{about.bio}</p>
-      <div className="grid gap-5 sm:grid-flow-col sm:auto-cols-fr">
+      <p className="text-center text-lead text-pretty max-w-3xl mx-auto text-muted">{about.bio}</p>
+      <div className="grid gap-6 sm:grid-flow-col sm:auto-cols-fr">
         {about.aboutImages?.map((img, i) => (
           <div className="" key={img.id}>
             <ImageAnimation>
@@ -25,7 +25,7 @@ export function AboutSection({ about }: { about: Home['about'] }) {
           </div>
         ))}
       </div>
-      <aside className="flex flex-row justify-end">
+      <aside className="flex flex-row lg:justify-end justify-center">
         <Link href="/om-mig">
           <Button>
             Läs mer

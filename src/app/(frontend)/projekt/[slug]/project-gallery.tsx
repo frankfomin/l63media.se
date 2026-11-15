@@ -33,7 +33,7 @@ export function ProjectGallery({ gallery }: { gallery: Project['gallery'] }) {
         }}
         className="w-full"
       >
-        <CarouselContent className="px-6">
+        <CarouselContent className="px-2 sm:px-6">
           {items.map((item) => (
             <CarouselItem
               key={item.media.id}

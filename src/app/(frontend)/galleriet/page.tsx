@@ -17,8 +17,8 @@ export default async function GalleryPage() {
   const galleryImages = (gallery.images ?? []).map((row) => row.image).filter(isMedia)
 
   return (
-    <main className="max-w-[120rem] pt-40 w-full mx-auto px-4 flex flex-col gap-10">
-      <h1 className="text-display uppercase overflow-hidden">
+    <main className="max-w-[120rem] pt-40 w-full mx-auto px-2 sm:px-6 flex flex-col gap-10">
+      <h1 className="text-h1 sm:text-display uppercase overflow-hidden">
         <TextAnimation>{gallery.heading}</TextAnimation>
       </h1>
       <section className="columns-1 sm:columns-2 lg:columns-3 gap-4 supports-[display:grid-lanes]:[display:grid-lanes] supports-[display:grid-lanes]:grid-cols-1 sm:supports-[display:grid-lanes]:grid-cols-2 lg:supports-[display:grid-lanes]:grid-cols-3">

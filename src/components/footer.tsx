@@ -9,32 +9,34 @@ export const dynamic = 'force-dynamic'
 
 export function Footer({ footer }: { footer: TFooter['footer'] }) {
   return (
-    <footer className="max-w-[120rem] mx-auto px-4 pt-100">
-      <div className="relative h-screen">
+    <footer className="max-w-[120rem] mx-auto pt-40 sm:pt-100">
+      {/* svh: on phones `screen` is the height with the browser bars hidden, so part of it would
+          sit behind them */}
+      <div className="relative h-svh">
+        {/* Cropped around the focal point set in the admin */}
         <PayloadImage
-          style={{ objectPosition: '0% 0%' }}
-
           quality={95}
-          className="absolute object-cover rounded-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-full w-full -z-50"
+          className="absolute object-cover rounded-md top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-full w-full -z-50"
           media={footer.bgImage}
         />
 
         <section className="uppercase h-full flex-1 pb-30">
           <div className="flex flex-col gap-5 pt-50 sm:pt-30 items-center h-full">
-            <div className="flex flex-row gap-2 text-body sm:text-lead">
+            {/* On phones the coordinates move down to the "Lokal tid" column */}
+            <div className="hidden sm:flex flex-row gap-2 text-lead">
               <p>{footer.latitude}</p>
               <p>{footer.city}</p>
               <p>{footer.longitude}</p>
             </div>
             <div className="flex flex-row items-center gap-5 sm:gap-10">
-              <h5 className="text-h1 sm:text-display font-display">{footer.word1}</h5>
+              <p className="text-h1 sm:text-display font-display">{footer.word1}</p>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-20 sm:w-35"
+                className="hidden sm:block sm:w-35"
               >
                 <path
                   strokeLinecap="round"
@@ -43,15 +45,15 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
                 />
               </svg>
 
-              <h5 className="text-h1 sm:text-display font-display">{footer.word2}</h5>
+              <p className="text-h1 sm:text-display font-display">{footer.word2}</p>
             </div>
-            <h5 className="text-h1 sm:text-display font-display">{footer.word3}</h5>
+            <p className="text-h1 sm:text-display font-display">{footer.word3}</p>
             <CopyButton value="kontakt@l63media.se" />
           </div>
         </section>
       </div>
       <div className="relative ml-[calc(50%-50vw)] w-screen overflow-hidden">
-        <div className="relative z-10 mx-auto grid max-w-[120rem] gap-12 px-4 pt-20 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+        <div className="relative z-10 mx-auto grid max-w-[120rem] gap-12 px-2 sm:px-6 pt-20 sm:grid-cols-2 lg:grid-cols-4">
           <FooterColumn label="Kontakt">
             {footer.email && (
               <a href={`mailto:${footer.email}`} className={cn('text-lead', linkClass)}>
@@ -76,8 +78,14 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
             </ul>
           </FooterColumn>
           <FooterColumn label="Lokal tid">
-            <div className="text-lead">
-              <LocalTime place={footer.city} />
+            <div className="flex flex-col gap-2">
+              <div className="text-lead">
+                <LocalTime place={footer.city} />
+              </div>
+              {/* Shown here on phones only; from sm up they sit above the big heading */}
+              <p className="text-label text-muted uppercase tabular-nums sm:hidden">
+                {footer.latitude} {footer.longitude}
+              </p>
             </div>
           </FooterColumn>
           <FooterColumn label={`© ${new Date().getFullYear()} L63 Media`}>
@@ -91,9 +99,9 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
             container: it overflows equally on both sides instead of only off the right */}
         <div
           aria-hidden
-          className="@container mx-auto flex max-w-[120rem] justify-center px-4 select-none sm:px-8"
+          className="@container mx-auto flex max-w-[120rem] justify-center px-2 sm:px-6 select-none"
         >
-          <p className="mt-[-0.2em] mb-[-0.13em] font-display text-[22cqi] leading-none font-bold whitespace-nowrap text-background/2 uppercase">
+          <p className="mt-[-0.2em] mb-[-0.13em] font-display text-[22cqi] leading-none font-bold whitespace-nowrap text-foreground/2 uppercase">
             L63 Media
           </p>
         </div>
@@ -102,7 +110,7 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
   )
 }
 
-const linkClass = 'transition-colors hover:text-neutral-400'
+const linkClass = 'transition-colors hover:text-muted'
 
 function FooterColumn({ label, children }: { label: string; children: React.ReactNode }) {
   return (

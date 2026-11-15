@@ -11,6 +11,7 @@
 /*
  * Each size carries its own weight and tracking, so one class sets the whole style.
  * Small text is never lighter than 500: thinner weights break up on the dark background.
+ * Neco headings are always uppercase; the tracking below is tuned for caps.
  */
 @theme {
   --text-display: clamp(3.5rem, 2rem + 7vw, 9rem);
@@ -18,17 +19,16 @@
   --text-display--letter-spacing: -0.01em;
   --text-display--font-weight: 900;
 
-  --text-test: clamp(3rem, 2rem + 5vw, 7.5rem);
-  --text-test--line-height: 0.92;
-  --text-test--letter-spacing: -0.01em;
-  --text-test--font-weight: 800;
-
-  --text-h1: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
-  --text-h1--line-height: 0.95;
+  /* Section headings (the h2s) and page titles on phones; page titles switch to display from sm up.
+     Steep: 40px up to ~530px wide, then grows fast to its 104px max at ~1240px */
+  --text-h1: clamp(2.5rem, -0.5rem + 9vw, 6.5rem);
+  --text-h1--line-height: 0.92;
+  --text-h1--letter-spacing: 0em;
   --text-h1--font-weight: 700;
 
   --text-h2: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
   --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: 0em;
   --text-h2--font-weight: 700;
 
   --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
@@ -36,25 +36,23 @@
   --text-h3--letter-spacing: -0.015em;
   --text-h3--font-weight: 800;
 
+  /* Small titles, e.g. project cards; set in uppercase Neco */
   --text-h4: 1.3125rem;
   --text-h4--line-height: 1.25;
   --text-h4--letter-spacing: -0.02em;
   --text-h4--font-weight: 800;
 
-  /* Large Satoshi paragraph at h2 size, e.g. the first bio on the about page */
-  --text-statement: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
-  --text-statement--line-height: 1.12;
-  --text-statement--letter-spacing: -0.025em;
-  --text-statement--font-weight: 600;
-
-  /* Short standout text: subtitles, intro bios, the footer email and time */
-  --text-lead: 1.375rem;
-  --text-lead--line-height: 1.35;
-  --text-lead--letter-spacing: -0.01em;
+  /* Standout paragraphs: intro bios, project services and description, buttons, the footer email and time.
+     22px on phones up to 28px on wide screens, with room between lines so long leads stay readable */
+  --text-lead: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.005em;
   --text-lead--font-weight: 500;
 
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.6;
+  /* 17px on phones easing up to 18px around 1440px wide */
+  --text-body: clamp(1.0625rem, 1.0375rem + 0.1vw, 1.125rem);
+  --text-body--line-height: 1.7;
+  --text-body--letter-spacing: 0em;
   --text-body--font-weight: 500;
 
   /* Small uppercase labels; pair with `uppercase` */
@@ -62,13 +60,26 @@
   --text-label--line-height: 1.3;
   --text-label--letter-spacing: 0.16em;
   --text-label--font-weight: 500;
+
+  /* Endless horizontal scroll, e.g. the customer logos on phones. Moves the track by half its
+     width, so the track needs its content twice; the duration is usually set per use */
+  --animate-marquee: marquee 20s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 :root {
-  --background: oklch(100% 0 0);
-  --foreground: oklch(27.3% 0 0);
-  /* Secondary text: labels, handles, captions */
-  --muted: oklch(55.6% 0 0);
+  /* Deep olive, ≈ #1C1B10: the hue of the brand's #2D2C1F, darker so media stands out */
+  --background: oklch(22% 0.02 104);
+  /* Warm off-white: pure white looks cold and harsh on the olive */
+  --foreground: oklch(95% 0.012 100);
+  /* Secondary text: labels, handles, captions. A warm grey from the background's hue, ~9:1 on it */
+  --muted: oklch(78% 0.015 104);
+  /* Native controls, form fields and scrollbars render in their dark variants */
+  color-scheme: dark;
 }
 
 @layer base {
@@ -84,7 +95,7 @@
   /* Full-width sections use 100vw, which includes the scrollbar; stop that adding a horizontal scroll */
   body {
     overflow-x: clip;
-    @apply text-body;
+    @apply text-body bg-background text-foreground;
   }
 
   /* Weight comes from the text-* size, so a heading set at another size gets that size's weight */
@@ -119,7 +130,9 @@
     @apply text-h4;
   }
 
+  /* Keep lines readable, ~65 characters; utilities like max-w-2xl still win */
   p {
+    max-width: 65ch;
     @apply text-pretty;
   }
 }

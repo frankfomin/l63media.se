@@ -8,7 +8,8 @@ import sharp from 'sharp'
 import type { Video } from '../payload-types'
 import { createPoster, idOf } from './videoPoster'
 
-// Longest side of the output video; anything larger is scaled down
+// Longest side of the output video; anything larger is scaled down.
+// Videos are shown in carousels at a fraction of the screen width, so 1920 is plenty
 const MAX_SIZE = 1920
 
 /**
@@ -40,8 +41,10 @@ export const transcodeVideo: CollectionBeforeOperationHook = async ({ args, oper
       '-map', '0:v:0',
       '-map', '0:a:0?',
       '-c:v', 'libx264',
-      '-crf', '23',
-      '-preset', 'medium',
+      // CRF 20 looks the same as 18 in a browser at a much smaller file size;
+      // `slow` buys extra quality at the same CRF for a longer encode
+      '-crf', '20',
+      '-preset', 'slow',
       '-pix_fmt', 'yuv420p',
       '-vf', `scale='min(${MAX_SIZE},iw)':'min(${MAX_SIZE},ih)':force_original_aspect_ratio=decrease:force_divisible_by=2`,
       '-c:a', 'aac',

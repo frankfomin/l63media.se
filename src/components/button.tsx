@@ -32,6 +32,8 @@ const buttonVariants = cva(
   },
 )
 
+const canHover = () => matchMedia('(hover: hover)').matches
+
 function Button({
   className,
   variant = 'default',
@@ -47,8 +49,12 @@ function Button({
 
   const { contextSafe } = useGSAP(() => {})
 
-  // The fill starts one button-width to the left (-left-full): 100 is over the button, 200 is past it
+  // The fill starts one button-width to the left (-left-full): 100 is over the button, 200 is past it.
+  // Skipped on touch screens: a tap fires mouseenter, but mouseleave only comes with the next tap
+  // somewhere else, so the fill would get stuck over the button
   const startAnimation = contextSafe((e: React.MouseEvent<HTMLButtonElement>) => {
+    onMouseEnter?.(e)
+    if (!canHover()) return
     gsap.to(fillRef.current, {
       xPercent: 100,
       duration: 0.4,
@@ -56,10 +62,11 @@ function Button({
       overwrite: true,
     })
     grow.current?.play()
-    onMouseEnter?.(e)
   })
 
   const endAnimation = contextSafe((e: React.MouseEvent<HTMLButtonElement>) => {
+    onMouseLeave?.(e)
+    if (!canHover()) return
     gsap.to(fillRef.current, {
       xPercent: 200,
       duration: 0.4,
@@ -68,7 +75,6 @@ function Button({
       onComplete: () => gsap.set(fillRef.current, { xPercent: 0 }),
     })
     grow.current?.reverse()
-    onMouseLeave?.(e)
   })
 
   return (
@@ -85,7 +91,7 @@ function Button({
       <span
         ref={fillRef}
         aria-hidden
-        className="absolute inset-y-0 -left-full -z-10 w-full rounded-3xl bg-background"
+        className="absolute inset-y-0 -left-full -z-10 w-full rounded-3xl bg-foreground"
       />
       <span className="inline-flex items-center gap-1.5 mix-blend-difference">{children}</span>
     </button>

@@ -150,7 +150,7 @@ export interface Project {
   title: string;
   services?: string | null;
   description?: string | null;
-  coverImage: number | Media;
+  posterImage: number | Media;
   bgContent:
     | {
         relationTo: 'media';
@@ -161,15 +161,25 @@ export interface Project {
         value: number | Video;
       };
   customer?: string | null;
+  year?: string | null;
   category: (number | ProjectCategory)[];
-  videos?:
+  /**
+   * Add a video or an image per row
+   */
+  media?:
     | {
-        video?: (number | null) | Video;
+        media?:
+          | ({
+              relationTo: 'video';
+              value: number | Video;
+            } | null)
+          | ({
+              relationTo: 'media';
+              value: number | Media;
+            } | null);
         id?: string | null;
       }[]
     | null;
-  'video-temp': number | Video;
-  btsVideo?: (number | null) | Video;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -407,18 +417,17 @@ export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   services?: T;
   description?: T;
-  coverImage?: T;
+  posterImage?: T;
   bgContent?: T;
   customer?: T;
+  year?: T;
   category?: T;
-  videos?:
+  media?:
     | T
     | {
-        video?: T;
+        media?: T;
         id?: T;
       };
-  'video-temp'?: T;
-  btsVideo?: T;
   generateSlug?: T;
   slug?: T;
   gallery?: T;

@@ -25,7 +25,6 @@ function updateDepth(api: EmblaApi) {
 
 export function ProjectCarousel({ projects }: { projects: Project[] }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
     align: 'center',
     containScroll: false,
     startIndex: 0,
@@ -97,7 +96,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
               >
                 <div className="relative aspect-3/4 overflow-hidden">
                   <PayloadImage
-                    media={p.coverImage}
+                    media={p.posterImage}
                     fill
                     sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 80vw"
                     style={{ opacity: 'calc(1 - 0.6 * var(--distance, 0))' }}
@@ -133,7 +132,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
 
 // Only shown on devices with a mouse; touch devices swipe
 const arrowButton =
-  'absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition-opacity pointer-fine:flex disabled:pointer-events-none disabled:opacity-0'
+  'absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-foreground/80 text-background backdrop-blur-sm transition-opacity pointer-fine:flex disabled:pointer-events-none disabled:opacity-0'
 
 function Chevron({ className }: { className?: string }) {
   return (

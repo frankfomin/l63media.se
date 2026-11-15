@@ -104,7 +104,13 @@ export function VideoPlayer({
         preload="none"
         // Resuming from the native controls takes the sound back too
         onPlay={(e) => playing && claimSound(e.currentTarget)}
-        className={cn('absolute inset-0 size-full object-cover', showBts && 'opacity-0')}
+        className={cn(
+          'absolute inset-0 size-full object-cover',
+          // The browser's fullscreen styles use `contain`, but object-cover overrides them and
+          // crops the video to fill the screen; letterbox it instead
+          '[&:fullscreen]:object-contain [&:-webkit-full-screen]:object-contain',
+          showBts && 'opacity-0',
+        )}
       />
       {!playing && (
         <>
@@ -124,7 +130,7 @@ export function VideoPlayer({
             <Button
               size="icon-lg"
               aria-label="Spela upp video"
-              className="w-20 h-20 border-2 rounded-full backdrop-blur-3xl bg-foreground/40"
+              className="w-20 h-20 border-2 rounded-full backdrop-blur-3xl bg-background/40"
               onClick={play}
             >
               <svg

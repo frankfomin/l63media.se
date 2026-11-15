@@ -44,7 +44,7 @@ export function ButtonTest() {
     >
       <div
         ref={ref}
-        className="bg-background rounded-3xl absolute inset-y-0 -left-full w-full -z-10"
+        className="bg-foreground rounded-3xl absolute inset-y-0 -left-full w-full -z-10"
       />
       <span className="mix-blend-difference">Hör av dig</span>
       <svg
