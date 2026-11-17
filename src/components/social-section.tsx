@@ -8,7 +8,7 @@ export function SocialSection({ socials }: { socials: Home['socials'] }) {
   const socialAccounts = socials?.socialMedia
   return (
     <section aria-labelledby="social-heading" className="flex flex-col gap-10 px-2 sm:px-6">
-      <h2 id="social-heading" className="text-h1 uppercase sm:text-center">
+      <h2 id="social-heading" className="text-h1 uppercase text-center">
         Se mer
       </h2>
       <ul className="border-b border-foreground/15">
@@ -22,7 +22,7 @@ export function SocialSection({ socials }: { socials: Home['socials'] }) {
                 <PayloadImage
                   className="w-20 aspect-square object-contain"
                   media={account.image}
-                  sizes="(min-width: 1024px) 80p x, 56px"
+                  sizes="(min-width: 1024px) 80px, 56px"
                 />
               </div>
               <h3 className="text-h2 lg:text-h1 font-sans break-all">{account.handle}</h3>
