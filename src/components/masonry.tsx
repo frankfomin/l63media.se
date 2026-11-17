@@ -2,7 +2,8 @@ import { cn } from '@/lib/utils'
 import { Children } from 'react'
 
 /**
- * A masonry grid: 1, 2 or 3 columns of items with their own heights, packed without row gaps.
+ * A masonry grid: 1 column on phones, 2 from sm up, of items with their own heights, packed without
+ * row gaps. Image `sizes` in Galleriet and the BTS gallery assume these columns.
  * Uses CSS grid-lanes where the browser supports it (fills across, in reading order) and falls
  * back to CSS columns (fills each column top to bottom).
  */

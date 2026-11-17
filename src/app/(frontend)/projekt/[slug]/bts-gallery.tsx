@@ -5,7 +5,8 @@ import { VideoPlayer } from './video-player'
 
 /**
  * Behind the scenes: the project's BTS images and videos in a masonry grid, like Galleriet.
- * Videos use the same player as the rest of the project page. Hidden when there's nothing to show
+ * Videos use the same player as the rest of the project page. Every tile fills its column and is
+ * at most 80svh tall; taller items are cropped. Hidden when there's nothing to show
  */
 export function BtsGallery({ bts }: { bts: Project['bts'] }) {
   // Relations that weren't filled in (only an ID) or whose file is gone can't be shown
@@ -20,13 +21,15 @@ export function BtsGallery({ bts }: { bts: Project['bts'] }) {
       <Masonry>
         {items.map((item, i) =>
           typeof item.value === 'number' ? null : item.relationTo === 'video' ? (
-            <VideoPlayer key={`video-${item.value.id}-${i}`} video={item.value} />
+            <VideoPlayer key={`video-${item.value.id}-${i}`} video={item.value} fit="cover" />
           ) : (
             <PayloadImage
               key={`image-${item.value.id}-${i}`}
               media={item.value}
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="block w-full h-auto"
+              sizes="(min-width: 640px) 50vw, 100vw"
+              // Never taller than the screen (same cap as the videos): anything taller is
+              // cropped around the focal point set in the admin, and keeps the column's width
+              className="block w-full max-h-[80svh] object-cover"
             />
           ),
         )}

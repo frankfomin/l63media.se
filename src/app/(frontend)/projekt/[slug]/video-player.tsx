@@ -31,11 +31,20 @@ export function VideoPlayer({
   video,
   btsVideo,
   poster,
+  fit = 'shrink',
 }: {
   video: Video | undefined
   btsVideo?: Video
   // Overrides the video's own poster, e.g. with the project's cover image
   poster?: number | Media | null
+  /**
+   * How a video that would be taller than the screen is kept within 80svh:
+   * - `shrink`: narrower, so the whole video always shows (it may not fill the width)
+   * - `cover`: keeps the full width and crops the top and bottom of the preview; switches to
+   *   showing the whole video once it's playing with sound. For grids, where every tile should
+   *   fill its column
+   */
+  fit?: 'shrink' | 'cover'
 }) {
   const [playing, setPlaying] = useState(false)
   const reducedMotion = useReducedMotion()
@@ -95,8 +104,11 @@ export function VideoPlayer({
       className="relative mx-auto w-full overflow-hidden rounded-md"
       style={{
         aspectRatio: ratio,
-        // Vertical videos are capped by height so they fit the screen
-        maxWidth: isVertical(video) ? `calc(80svh * ${ratio})` : undefined,
+        ...(fit === 'cover'
+          ? // Full width, and never taller than the screen: the height cap wins over the ratio
+            { maxHeight: '80svh' }
+          : // Vertical videos are capped by height so they fit the screen
+            { maxWidth: isVertical(video) ? `calc(80svh * ${ratio})` : undefined }),
       }}
     >
       <video
@@ -112,6 +124,8 @@ export function VideoPlayer({
         onPlay={(e) => playing && claimSound(e.currentTarget)}
         className={cn(
           'absolute inset-0 size-full object-cover',
+          // A cropped preview shows the whole video (letterboxed) once someone is watching it
+          fit === 'cover' && playing && 'object-contain',
           // The browser's fullscreen styles use `contain`, but object-cover overrides them and
           // crops the video to fill the screen; letterbox it instead
           '[&:fullscreen]:object-contain [&:-webkit-full-screen]:object-contain',
@@ -129,6 +143,7 @@ export function VideoPlayer({
               loop
               playsInline
               preload="none"
+
               className="absolute inset-0 size-full object-cover opacity-60"
             />
           )}
