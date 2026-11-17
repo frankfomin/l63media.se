@@ -164,19 +164,28 @@ export interface Project {
   year?: string | null;
   category: (number | ProjectCategory)[];
   /**
-   * Add a video or an image per row
+   * One row per year, for long partnerships. The year is only shown as a title on the site when there is more than one year
    */
-  media?:
+  mediaByYear?:
     | {
+        year: string;
+        /**
+         * Add a video or an image per row
+         */
         media?:
-          | ({
-              relationTo: 'video';
-              value: number | Video;
-            } | null)
-          | ({
-              relationTo: 'media';
-              value: number | Media;
-            } | null);
+          | {
+              media?:
+                | ({
+                    relationTo: 'video';
+                    value: number | Video;
+                  } | null)
+                | ({
+                    relationTo: 'media';
+                    value: number | Media;
+                  } | null);
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -186,9 +195,9 @@ export interface Project {
   generateSlug?: boolean | null;
   slug: string;
   /**
-   * Images and videos shown below the main video, in this order
+   * Images and videos, shown in a grid. Only visible if it has content
    */
-  gallery?:
+  bts?:
     | (
         | {
             relationTo: 'media';
@@ -422,15 +431,21 @@ export interface ProjectsSelect<T extends boolean = true> {
   customer?: T;
   year?: T;
   category?: T;
-  media?:
+  mediaByYear?:
     | T
     | {
-        media?: T;
+        year?: T;
+        media?:
+          | T
+          | {
+              media?: T;
+              id?: T;
+            };
         id?: T;
       };
   generateSlug?: T;
   slug?: T;
-  gallery?: T;
+  bts?: T;
   updatedAt?: T;
   createdAt?: T;
 }

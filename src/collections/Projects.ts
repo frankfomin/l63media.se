@@ -54,30 +54,47 @@ export const Projects: CollectionConfig = {
       relationTo: 'project-category',
     },
     {
-      name: 'media',
-      label: 'Main media',
+      name: 'mediaByYear',
+      label: 'Main media by year',
       type: 'array',
       admin: {
-        description: 'Add a video or an image per row',
+        description:
+          'One row per year, for long partnerships. The year is only shown as a title on the site when there is more than one year',
       },
       fields: [
         {
+          name: 'year',
+          type: 'text',
+          required: true,
+        },
+        {
           name: 'media',
           label: 'Media',
-          type: 'upload',
-          relationTo: ['video', 'media'],
+          type: 'array',
+          admin: {
+            description: 'Add a video or an image per row',
+          },
+          fields: [
+            {
+              name: 'media',
+              label: 'Media',
+              type: 'upload',
+              relationTo: ['video', 'media'],
+            },
+          ],
         },
       ],
     },
     slugField(),
     {
-      name: 'gallery',
-      label: 'Gallery',
+      name: 'bts',
+      label: 'Behind the scenes',
       type: 'upload',
       relationTo: ['media', 'video'],
       hasMany: true,
       admin: {
-        description: 'Images and videos shown below the main video, in this order',
+        description: 'Images and videos, shown in a grid. Only visible if it has content',
+        isSortable: true,
       },
     },
   ],

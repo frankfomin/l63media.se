@@ -11,10 +11,14 @@ import { PayloadImage } from '@/components/payload-image'
 import { Project, Video } from '@/payload-types'
 import { videoRatio } from '@/lib/video'
 import { MainMediaGallery, MainMediaItem } from './main-media-gallery'
+import { BtsGallery } from './bts-gallery'
 
 export const dynamic = 'force-dynamic'
 
-function parseMedia(media: Project['media']): MainMediaItem[] {
+// The rows of the old `media` field and of each year in `mediaByYear` have the same shape
+type MediaRows = Project['media'] | NonNullable<Project['mediaByYear']>[number]['media']
+
+function parseMedia(media: MediaRows): MainMediaItem[] {
   return (media ?? []).flatMap((item): MainMediaItem[] => {
     const rel = item.media
     if (!rel || typeof rel.value !== 'object') return []
@@ -93,9 +97,17 @@ async function ProjectContent({ params }: { params: Params }) {
   const index = links.findIndex((p) => p.slug === slug)
   const otherProjects = [...links.slice(index + 1), ...links.slice(0, Math.max(index, 0))]
 
-  const { media, description, services, customer, year, bgContent } = project
+  const { media, mediaByYear, description, services, customer, year, bgContent } = project
 
-  const parsedMedia = parseMedia(media)
+  // Years without any media are skipped. Falls back to the old single `media` list for projects
+  // that haven't been moved to years yet (it's going away; see scripts/copy-media-to-years.ts)
+  const years = (mediaByYear ?? [])
+    .map((group) => ({ id: group.id, year: group.year, items: parseMedia(group.media) }))
+    .filter((group) => group.items.length > 0)
+  const mediaGroups =
+    years.length > 0 ? years : [{ id: 'media', year: year ?? '', items: parseMedia(media) }]
+  // A single year needs no title: the header already shows the project's year
+  const showYears = mediaGroups.length > 1
   return (
     <main className={cn('flex flex-col gap-24 sm:gap-40')}>
       <header className="max-w-[120rem] relative w-full mx-auto overflow-hidden rounded-md">
@@ -147,7 +159,19 @@ async function ProjectContent({ params }: { params: Params }) {
           </div>
         </div>
       </section>
-      <MainMediaGallery media={parsedMedia} />
+      {showYears ? (
+        <div className="flex flex-col gap-16 sm:gap-24">
+          {mediaGroups.map((group) => (
+            <section key={group.id} className="flex flex-col gap-6 sm:gap-10">
+              <h2 className="text-h1 uppercase px-2 sm:px-6">{group.year}</h2>
+              <MainMediaGallery media={group.items} />
+            </section>
+          ))}
+        </div>
+      ) : (
+        <MainMediaGallery media={mediaGroups[0].items} />
+      )}
+      <BtsGallery bts={project.bts} />
       {otherProjects.length > 0 && (
         <section className="flex flex-col gap-10 px-2 sm:px-6">
           <h2 className="text-h1 uppercase">Mer projekt</h2>
