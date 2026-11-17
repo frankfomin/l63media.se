@@ -15,8 +15,8 @@ import { BtsGallery } from './bts-gallery'
 
 export const dynamic = 'force-dynamic'
 
-// The rows of the old `media` field and of each year in `mediaByYear` have the same shape
-type MediaRows = Project['media'] | NonNullable<Project['mediaByYear']>[number]['media']
+// The media rows of one year in `mediaByYear`
+type MediaRows = NonNullable<Project['mediaByYear']>[number]['media']
 
 function parseMedia(media: MediaRows): MainMediaItem[] {
   return (media ?? []).flatMap((item): MainMediaItem[] => {
@@ -70,10 +70,6 @@ function BackgroundVideo({ video }: { video: Video | undefined }) {
 
 type Params = Promise<{ slug: string }>
 
-/**
- * Renders right away and streams the project in when its data arrives, so a click on a project
- * gets an immediate response instead of nothing happening until the database has answered
- */
 export default function ProjectPage({ params }: { params: Params }) {
   return (
     <Suspense
@@ -97,15 +93,12 @@ async function ProjectContent({ params }: { params: Params }) {
   const index = links.findIndex((p) => p.slug === slug)
   const otherProjects = [...links.slice(index + 1), ...links.slice(0, Math.max(index, 0))]
 
-  const { media, mediaByYear, description, services, customer, year, bgContent } = project
+  const { mediaByYear, description, services, customer, year, bgContent } = project
 
-  // Years without any media are skipped. Falls back to the old single `media` list for projects
-  // that haven't been moved to years yet (it's going away; see scripts/copy-media-to-years.ts)
-  const years = (mediaByYear ?? [])
+  // Years without any media are skipped
+  const mediaGroups = (mediaByYear ?? [])
     .map((group) => ({ id: group.id, year: group.year, items: parseMedia(group.media) }))
     .filter((group) => group.items.length > 0)
-  const mediaGroups =
-    years.length > 0 ? years : [{ id: 'media', year: year ?? '', items: parseMedia(media) }]
   // A single year needs no title: the header already shows the project's year
   const showYears = mediaGroups.length > 1
   return (
@@ -169,7 +162,8 @@ async function ProjectContent({ params }: { params: Params }) {
           ))}
         </div>
       ) : (
-        <MainMediaGallery media={mediaGroups[0].items} />
+        // One year, or none (renders nothing when the list is empty)
+        <MainMediaGallery media={mediaGroups[0]?.items ?? []} />
       )}
       <BtsGallery bts={project.bts} />
       {otherProjects.length > 0 && (

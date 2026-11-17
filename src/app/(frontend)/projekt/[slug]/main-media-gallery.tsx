@@ -8,9 +8,7 @@ import { cn } from '@/lib/utils'
 
 export type MainMediaItem = { type: 'video'; video: Video } | { type: 'image'; image: Media }
 
-// Height of every slide on large screens; widths follow each item's own aspect ratio
 const SLIDE_HEIGHT_SVH = 70
-// The widest item may take up at most this much of the screen width
 const MAX_SLIDE_WIDTH_VW = 85
 
 const ratioOf = (item: MainMediaItem) => {
@@ -57,7 +55,6 @@ export function MainMediaGallery({ media }: { media: MainMediaItem[] }) {
     )
   }
 
-  // One shared height for all slides, lowered when needed so the widest item still fits on screen
   const widest = Math.max(...media.map(ratioOf))
   const slideHeight = `min(${SLIDE_HEIGHT_SVH}svh, ${MAX_SLIDE_WIDTH_VW / widest}vw)`
 
