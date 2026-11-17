@@ -14,6 +14,8 @@ export function Nav({ nav }: { nav: TNav }) {
       <aside className="flex flex-row justify-start">
         <Link href="/">
           <PayloadImage
+            // On screen on every page load
+            loading="eager"
             className="hover:cursor-pointer object-contain w-auto h-10 sm:h-15 z-50 rounded-none"
             media={nav.nav.logo}
           />

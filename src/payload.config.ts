@@ -17,6 +17,7 @@ import { Logo } from './collections/Logo'
 import { Footer } from './globals/Footer'
 import { ProjectCategory } from './collections/ProjectCategory'
 import { Gallery } from './globals/Gallery'
+import { withGlobalRevalidation, withRevalidation } from './hooks/revalidateCms'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -40,8 +41,10 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  globals: [Home, About, Nav, Footer, Gallery],
-  collections: [Projects, ProjectCategory, Media, Video, Logo, Users],
+  // Saving or deleting content clears the frontend's cache (src/lib/cms.ts). Not Users: the site
+  // shows nothing from them, and logging in saves the user, which would clear it every time
+  globals: [Home, About, Nav, Footer, Gallery].map(withGlobalRevalidation),
+  collections: [...[Projects, ProjectCategory, Media, Video, Logo].map(withRevalidation), Users],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: {

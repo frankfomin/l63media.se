@@ -84,6 +84,9 @@ function LogoImage({ logo: { media, box } }: { logo: Logo }) {
       <PayloadImage
         media={media}
         loading="eager"
+        // Eager so logos sliding in from the side are already there, but low priority: far below
+        // the fold, they shouldn't compete with the hero. Also stops React preloading them in <head>
+        fetchPriority="low"
         sizes={`${Math.ceil(MAX_LOGO_PX * fullWidth * unit)}px`}
 
         className="absolute max-w-none rounded-none"

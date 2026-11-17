@@ -98,7 +98,7 @@ export function FilterProjects({
         ref={gridRef}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-x-4 gap-y-10"
       >
-        {activeProjects.map((p) => {
+        {activeProjects.map((p, i) => {
           const tags = categoryIds(p)
             .map((id) => categories.find((c) => c.id === id)?.label)
             .filter(Boolean)
@@ -111,6 +111,8 @@ export function FilterProjects({
             >
               <PayloadImage
                 media={p.posterImage}
+                // The first row (up to three columns) is on screen on load
+                loading={i < 3 ? 'eager' : 'lazy'}
                 sizes="(min-width: 1024px) 33vw, 50vw"
                 className="w-full h-auto object-contain"
               />

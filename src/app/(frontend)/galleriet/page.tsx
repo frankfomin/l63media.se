@@ -1,5 +1,4 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getGallery } from '@/lib/cms'
 import { PayloadImage } from '@/components/payload-image'
 import { TextAnimation } from '@/components/text-animation'
 import type { Media } from '@/payload-types'
@@ -11,8 +10,7 @@ function isMedia(value: number | Media | null | undefined): value is Media {
 }
 
 export default async function GalleryPage() {
-  const payload = await getPayload({ config })
-  const gallery = await payload.findGlobal({ slug: 'gallery', depth: 1 })
+  const gallery = await getGallery()
 
   const galleryImages = (gallery.images ?? []).map((row) => row.image).filter(isMedia)
 
@@ -26,6 +24,8 @@ export default async function GalleryPage() {
           <PayloadImage
             key={`${image.id}-${i}`}
             media={image}
+            // The first row (up to three columns) is on screen on load
+            loading={i < 3 ? 'eager' : 'lazy'}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="mb-4 block w-full h-auto break-inside-avoid supports-[display:grid-lanes]:mb-0"
           />

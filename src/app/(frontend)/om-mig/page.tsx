@@ -2,14 +2,12 @@ import { PageTransition } from '@/components/page-transition'
 import { ImageAnimation } from '@/components/image-animation'
 import { PayloadImage } from '@/components/payload-image'
 import { TextAnimation } from '@/components/text-animation'
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getAbout } from '@/lib/cms'
 
 export const dynamic = 'force-dynamic'
 
 export default async function AboutPage() {
-  const payload = await getPayload({ config })
-  const about = await payload.findGlobal({ slug: 'about' })
+  const about = await getAbout()
 
   return (
     <PageTransition>
@@ -18,7 +16,8 @@ export default async function AboutPage() {
           <h1 className="sm:text-display text-h1 uppercase pl-2 sm:pl-6">{about.heading}</h1>
           <ImageAnimation>
             <PayloadImage
-              loading="eager"
+              // The largest thing on screen on load (LCP)
+              preload
               quality={95}
               className="max-h-[75vh] object-cover"
               media={about.heroPortrait}

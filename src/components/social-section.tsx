@@ -9,7 +9,7 @@ export function SocialSection({ socials }: { socials: Home['socials'] }) {
   return (
     <section aria-labelledby="social-heading" className="flex flex-col gap-10 px-2 sm:px-6">
       <h2 id="social-heading" className="text-h1 uppercase sm:text-center">
-        Följ
+        Se mer
       </h2>
       <ul className="border-b border-foreground/15">
         {socialAccounts?.map((account) => (

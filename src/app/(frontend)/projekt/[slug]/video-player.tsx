@@ -50,17 +50,23 @@ export function VideoPlayer({
     if (!container) return
     const preview = showBts ? btsRef.current : videoRef.current
 
-    // Threshold 0: "out of view" means fully off screen, so a half-visible video keeps playing
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        preview?.pause()
-        // Paused rather than muted, and left paused: picking it up again is the visitor's call
-        videoRef.current?.pause()
-      } else if (!playing && !reducedMotion && preview) {
-        preview.muted = true
-        preview.play().catch(() => {})
-      }
-    })
+    // preload="none" means nothing downloads until play(); start half a screen before the video
+    // scrolls into view, so on a slow phone connection it's already moving when it appears.
+    // Likewise "out of view" (paused) means more than half a screen away. Vertical margin only:
+    // the slides beside it in a carousel shouldn't all start downloading at once
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          preview?.pause()
+          // Paused rather than muted, and left paused: picking it up again is the visitor's call
+          videoRef.current?.pause()
+        } else if (!playing && !reducedMotion && preview) {
+          preview.muted = true
+          preview.play().catch(() => {})
+        }
+      },
+      { rootMargin: '50% 0px' },
+    )
     observer.observe(container)
     return () => observer.disconnect()
   }, [playing, reducedMotion, showBts])

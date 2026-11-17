@@ -1,5 +1,4 @@
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getHome } from '@/lib/cms'
 import { ProjectCarousel } from './project-carousel'
 import { Header } from './header'
 import { ContentOverHero } from './content-over-hero'
@@ -13,9 +12,7 @@ import Link from 'next/link'
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const payload = await getPayload({ config })
-
-  const home = await payload.findGlobal({ slug: 'home', depth: 2 })
+  const home = await getHome()
   const projects = (home?.projects?.featuredProjects ?? []).filter((p) => typeof p === 'object')
   return (
     <PageTransition>

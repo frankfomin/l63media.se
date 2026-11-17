@@ -1,6 +1,5 @@
-import config from '@payload-config'
 import { notFound } from 'next/navigation'
-import { getPayload } from 'payload'
+import { getProject, getProjectLinks } from '@/lib/cms'
 import { PageTransition } from '@/components/page-transition'
 import { TextAnimation } from '@/components/text-animation'
 import { ImageAnimation } from '@/components/image-animation'
@@ -8,7 +7,8 @@ import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { Carousel, CarouselContent, CarouselItem } from '@/components/carousel'
 import { PayloadImage } from '@/components/payload-image'
-import { Project } from '@/payload-types'
+import { Project, Video } from '@/payload-types'
+import { videoRatio } from '@/lib/video'
 import { MainMediaGallery, MainMediaItem } from './main-media-gallery'
 
 export const dynamic = 'force-dynamic'
@@ -22,20 +22,56 @@ function parseMedia(media: Project['media']): MainMediaItem[] {
       : [{ type: 'image', image: rel.value }]
   })
 }
+/**
+ * The video at the top of a project page. Its poster frame is shown as a regular (preloaded,
+ * resized) image underneath, so something is on screen right away; the video sits on top and is
+ * see-through until its first frame arrives, which on phones can take a while. The poster also
+ * gives the header its size up front, so nothing jumps when the video loads
+ */
+function BackgroundVideo({ video }: { video: Video | undefined }) {
+  if (!video?.url) return null
+  const poster = typeof video.poster === 'object' ? video.poster : null
+
+  const player = (className: string) => (
+    <video
+      className={className}
+      loop
+      playsInline
+      autoPlay
+      muted
+      preload="auto"
+      src={video.url!}
+      style={{ aspectRatio: videoRatio(video) }}
+    />
+  )
+
+  if (!poster) {
+    return player('block w-full h-auto min-h-[75svh] object-cover sm:min-h-0 rounded-md')
+  }
+
+  return (
+    <>
+      <PayloadImage
+        media={poster}
+        // The largest thing on screen on load (LCP)
+        preload
+        sizes="(min-width: 1920px) 1920px, 100vw"
+        className="block w-full min-h-[75svh] object-cover sm:min-h-0"
+      />
+      {player('absolute inset-0 size-full object-cover rounded-md')}
+    </>
+  )
+}
+
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const payload = await getPayload({ config })
-  const { docs: projects } = await payload.find({
-    collection: 'projects',
-    sort: 'createdAt',
-    pagination: false,
-    depth: 2,
-  })
-  const index = projects.findIndex((p) => p.slug === slug)
-  if (index === -1) notFound()
-  const project = projects[index]
+  // This project in full, and only links (title, slug, poster) for the rest, fetched side by side
+  const [project, links] = await Promise.all([getProject(slug), getProjectLinks()])
+  if (!project) notFound()
 
-  const otherProjects = [...projects.slice(index + 1), ...projects.slice(0, index)]
+  // "Mer projekt" starts with the next project and wraps around to the ones before this one
+  const index = links.findIndex((p) => p.slug === slug)
+  const otherProjects = [...links.slice(index + 1), ...links.slice(0, Math.max(index, 0))]
 
   const { media, description, services, customer, year, bgContent } = project
 
@@ -47,19 +83,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <ImageAnimation>
             <div className="relative">
               {bgContent.relationTo === 'video' ? (
-                <video
-                  className="block w-full h-auto min-h-[75svh] object-cover sm:min-h-0 rounded-md"
-                  loop
-                  playsInline
-                  autoPlay
-                  muted
-                  src={
-                    typeof bgContent.value !== 'number' ? (bgContent.value.url ?? '') : undefined
-                  }
+                <BackgroundVideo
+                  video={typeof bgContent.value !== 'number' ? bgContent.value : undefined}
                 />
               ) : (
                 <PayloadImage
                   media={typeof bgContent.value !== 'number' ? bgContent.value : undefined}
+                  // The largest thing on screen on load (LCP)
+                  preload
+                  sizes="(min-width: 1920px) 1920px, 100vw"
                   className="block w-full min-h-[75svh] max-h-screen object-cover sm:min-h-0"
                 />
               )}

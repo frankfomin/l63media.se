@@ -4,8 +4,7 @@ import localFont from 'next/font/local'
 import './globals.css'
 import { cn } from '@/lib/utils'
 import { ThemeProvider } from '@/components/theme-provider'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { getFooter, getNav } from '@/lib/cms'
 import { Nav } from '@/components/nav'
 import { Footer } from '@/components/footer'
 
@@ -27,9 +26,8 @@ const neco = localFont({
 })
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const payload = await getPayload({ config })
-  const nav = await payload.findGlobal({ slug: 'nav' })
-  const footer = await payload.findGlobal({ slug: 'footer' })
+  // Side by side rather than one after the other
+  const [nav, footer] = await Promise.all([getNav(), getFooter()])
 
   return (
     <html
