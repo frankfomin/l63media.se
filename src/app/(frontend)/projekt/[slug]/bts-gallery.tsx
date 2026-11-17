@@ -29,7 +29,7 @@ export function BtsGallery({ bts }: { bts: Project['bts'] }) {
               sizes="(min-width: 640px) 50vw, 100vw"
               // Never taller than the screen (same cap as the videos): anything taller is
               // cropped around the focal point set in the admin, and keeps the column's width
-              className="block w-full max-h-[80svh] object-cover"
+              className="block w-full max-h-[80svh] object-contain"
             />
           ),
         )}
