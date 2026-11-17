@@ -47,8 +47,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <ImageAnimation>
             <div className="relative">
               {bgContent.relationTo === 'video' ? (
-                // On phones a landscape video is too short to hold the title and customer, and
-                // would sit under the nav; it's given a portrait height and cropped instead
                 <video
                   className="block w-full h-auto min-h-[75svh] object-cover sm:min-h-0 rounded-md"
                   loop
@@ -74,8 +72,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 {project.title}
               </h1>
             </TextAnimation>
-            {/* Phones: tucked into the bottom-left corner like a credit, so the title has the
-                middle to itself. From sm up it sits centered under the title */}
+
             <div className="absolute bottom-4 left-2 border-l border-foreground/40 pl-3 text-left sm:static sm:border-0 sm:pl-0 sm:text-center">
               {customer && <p className="text-label uppercase text-muted">Kund</p>}
               <p className="text-lead uppercase font-display">
@@ -86,13 +83,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </header>
         <section className="max-w-[120rem] w-full mx-auto px-2 sm:px-6">
-          <div className="flex flex-col gap-10 md:flex-row md:justify-between md:gap-20 w-full">
+          <div className="flex flex-col gap-10 sm:flex-row-reverse sm:justify-between sm:gap-20 w-full">
             <div className="flex flex-col gap-2">
               <aside className="text-label text-muted uppercase">Bakgrund</aside>
               <p className="text-lead max-w-2xl">{description}</p>
             </div>
-            {/* Horizontal while stacked, vertical once side by side (stretches to the row height) */}
-            <div aria-hidden className="h-px w-full shrink-0 bg-muted/30 md:h-auto md:w-px" />
+            <div
+              aria-hidden
+              className="h-px w-full shrink-0 sm:hidden block bg-muted/30 md:h-auto md:w-px"
+            />
             <div className="flex flex-col gap-2">
               <aside className="text-label text-muted uppercase">Uppdrag</aside>
               <p className="text-lead">{services}</p>
