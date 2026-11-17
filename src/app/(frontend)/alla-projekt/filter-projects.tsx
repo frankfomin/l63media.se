@@ -63,7 +63,7 @@ export function FilterProjects({
   return (
     <div className="flex flex-col gap-10">
       <header className="flex flex-col gap-6">
-        <h1 className="text-h1 sm:text-display uppercase overflow-hidden">
+        <h1 className="text-zh1 sm:text-display uppercase overflow-hidden">
           <TextAnimation>Alla projekt</TextAnimation>
         </h1>
         <div className="flex flex-wrap gap-3 sm:gap-5">

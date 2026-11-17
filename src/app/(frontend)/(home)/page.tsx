@@ -1,9 +1,6 @@
-import { PayloadImage } from '@/components/payload-image'
 import config from '@payload-config'
-import Image from 'next/image'
 import { getPayload } from 'payload'
 import { ProjectCarousel } from './project-carousel'
-import { ScrubbedVideo } from '@/components/gsap-test'
 import { Header } from './header'
 import { AboutSection } from './about-section'
 import { Button } from '@/components/button'
@@ -62,7 +59,7 @@ export default async function HomePage() {
         )}
         <CustomerSection customers={home.customers} />
         <AboutSection about={home.about} />
-        <SocialSection />
+        <SocialSection socials={home.socials} />
       </main>
     </PageTransition>
   )

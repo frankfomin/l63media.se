@@ -19,7 +19,7 @@ export const Home: GlobalConfig = {
               relationTo: 'media',
               required: true,
             },
-            { name: 'logo', type: 'upload', relationTo: 'media', required: true },
+            { name: 'logo', type: 'upload', relationTo: 'logo' },
           ],
         },
         {
@@ -95,6 +95,51 @@ export const Home: GlobalConfig = {
                   type: 'upload',
                   relationTo: 'logo',
                   required: true,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: 'socials',
+          fields: [
+            {
+              name: 'socialMedia',
+              label: 'Social Media platforms',
+              type: 'array',
+              fields: [
+                {
+                  name: 'handle',
+                  type: 'text',
+                  required: true,
+                },
+                {
+                  name: 'image',
+                  label: 'Account image',
+                  type: 'upload',
+                  relationTo: 'logo',
+                },
+                {
+                  name: 'links',
+                  type: 'array',
+                  required: true,
+                  fields: [
+                    {
+                      name: 'platform',
+                      type: 'select',
+                      required: true,
+                      options: [
+                        { label: 'Instagram', value: 'Instagram' },
+                        { label: 'TikTok', value: 'TikTok' },
+                      ],
+                    },
+                    {
+                      name: 'url',
+                      label: 'URL',
+                      type: 'text',
+                      required: true,
+                    },
+                  ],
                 },
               ],
             },

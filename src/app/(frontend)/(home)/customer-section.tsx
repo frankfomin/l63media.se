@@ -41,7 +41,7 @@ export async function CustomerSection({ customers }: { customers: Home['customer
               key={copy}
               // The second copy is only there for the loop
               aria-hidden={copy === 1 || undefined}
-              className="flex shrink-0 items-center gap-12 pr-12 opacity-60 grayscale"
+              className="flex shrink-0 items-center gap-12 pr-12 opacity-80"
             >
               {reel.map((logo, i) => (
                 <li key={`${logo.id}-${i}`}>
@@ -53,8 +53,7 @@ export async function CustomerSection({ customers }: { customers: Home['customer
         </div>
       </div>
 
-      {/* Larger screens, and phones set to reduce motion: a still row */}
-      <ul className="hidden sm:flex motion-reduce:flex flex-wrap items-center justify-center gap-x-12 gap-y-10 lg:gap-x-20 opacity-60 grayscale">
+      <ul className="hidden sm:flex motion-reduce:flex flex-wrap items-center justify-center gap-x-12 gap-y-10 lg:gap-x-20 opacity-90">
         {logos.map((logo) => (
           <li key={logo.id}>
             <LogoImage logo={logo} />
@@ -86,8 +85,7 @@ function LogoImage({ logo: { media, box } }: { logo: Logo }) {
         media={media}
         loading="eager"
         sizes={`${Math.ceil(MAX_LOGO_PX * fullWidth * unit)}px`}
-        // max-w-none: the whole file is drawn and the box crops it; the default max-width:100%
-        // would squeeze it into the box instead
+
         className="absolute max-w-none rounded-none"
         style={{
           width: len(fullWidth),

@@ -4,6 +4,7 @@ import { LocalTime } from './local-time'
 import { PayloadImage } from './payload-image'
 import { Button } from './button'
 import { CopyButton } from './copy-button'
+import { ScrollToTopLink } from './scroll-to-top-link'
 
 export const dynamic = 'force-dynamic'
 
@@ -89,9 +90,9 @@ export function Footer({ footer }: { footer: TFooter['footer'] }) {
             </div>
           </FooterColumn>
           <FooterColumn label={`© ${new Date().getFullYear()} L63 Media`}>
-            <a href="#" className={linkClass}>
+            <ScrollToTopLink className={linkClass}>
               Till toppen <span aria-hidden>↑</span>
-            </a>
+            </ScrollToTopLink>
           </FooterColumn>
         </div>
 

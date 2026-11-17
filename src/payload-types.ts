@@ -579,7 +579,7 @@ export interface Home {
   hero: {
     title: string;
     bgImage: number | Media;
-    logo: number | Media;
+    logo?: (number | null) | Logo;
   };
   projects?: {
     /**
@@ -603,6 +603,20 @@ export interface Home {
     customerLogos?:
       | {
           image: number | Logo;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  socials?: {
+    socialMedia?:
+      | {
+          handle: string;
+          image?: (number | null) | Logo;
+          links: {
+            platform: 'Instagram' | 'TikTok';
+            url: string;
+            id?: string | null;
+          }[];
           id?: string | null;
         }[]
       | null;
@@ -722,6 +736,24 @@ export interface HomeSelect<T extends boolean = true> {
           | T
           | {
               image?: T;
+              id?: T;
+            };
+      };
+  socials?:
+    | T
+    | {
+        socialMedia?:
+          | T
+          | {
+              handle?: T;
+              image?: T;
+              links?:
+                | T
+                | {
+                    platform?: T;
+                    url?: T;
+                    id?: T;
+                  };
               id?: T;
             };
       };

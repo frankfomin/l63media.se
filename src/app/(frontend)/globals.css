@@ -72,9 +72,12 @@
 }
 
 :root {
-  /* Deep olive, ≈ #1C1B10: the hue of the brand's #2D2C1F, darker so media stands out */
-  --background: oklch(22% 0.02 104);
-  /* Warm off-white: pure white looks cold and harsh on the olive */
+   --background: oklch(29% 0.022 104);
+  /* Brand olive, #2D2C1F */
+/*   --background: oklch(29% 0.022 104);
+ */  /* Deep olive, ≈ #1C1B10: the hue of the brand's #2D2C1F, darker so media stands out */
+/*   --background: oklch(25% 0.02 104);
+ */  /* Warm off-white: pure white looks cold and harsh on the olive */
   --foreground: oklch(95% 0.012 100);
   /* Secondary text: labels, handles, captions. A warm grey from the background's hue, ~9:1 on it */
   --muted: oklch(78% 0.015 104);

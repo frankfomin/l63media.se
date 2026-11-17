@@ -3,7 +3,6 @@ import type { GlobalConfig } from 'payload'
 export const About: GlobalConfig = {
   slug: 'about',
   access: {
-    // Anyone can read it on the website; editing still requires login
     read: () => true,
   },
   fields: [

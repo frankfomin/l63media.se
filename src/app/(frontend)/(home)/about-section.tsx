@@ -1,6 +1,7 @@
 import { Button } from '@/components/button'
 import { ImageAnimation } from '@/components/image-animation'
 import { PayloadImage } from '@/components/payload-image'
+import { cn } from '@/lib/utils'
 import { Home } from '@/payload-types'
 import Link from 'next/link'
 
@@ -20,7 +21,10 @@ export function AboutSection({ about }: { about: Home['about'] }) {
         {about.aboutImages?.map((img, i) => (
           <div className="" key={img.id}>
             <ImageAnimation>
-              <PayloadImage className="w-full" media={img.image} />
+              <PayloadImage
+                className={cn('w-full sm:block', i === 0 ? 'block' : 'hidden')}
+                media={img.image}
+              />
             </ImageAnimation>
           </div>
         ))}
