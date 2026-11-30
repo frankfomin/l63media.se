@@ -1,5 +1,6 @@
 {
   "name": "l63media-se",
+  "packageManager": "pnpm@10.20.0",
   "version": "1.0.0",
   "description": "Website template for Payload",
   "license": "MIT",
