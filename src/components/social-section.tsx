@@ -29,7 +29,7 @@ export function SocialSection({ socials }: { socials: Home['socials'] }) {
             </div>
             <ul className="flex flex-wrap gap-3">
               {account.links.map((link) => (
-                <Link href={link.url} target="_blank" rel="noopener noreferrer">
+                <Link key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
                   <Button key={link.url}>
                     <SocialIcon platform={link.platform} />
                     {link.platform}

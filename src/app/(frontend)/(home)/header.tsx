@@ -34,7 +34,7 @@ export function Header({ hero }: { hero: Home['hero'] }) {
 
 function HeroBackground({ media }: { media: Home['hero']['bgMedia'] }) {
   // An ID means the relation wasn't populated (depth 0); nothing to render
-  if (typeof media.value !== 'object') return null
+  if (typeof media?.value !== 'object') return null
 
   if (media.relationTo === 'media') return <HeroImage image={media.value} />
 
