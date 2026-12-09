@@ -13,10 +13,10 @@ export const Home: GlobalConfig = {
           fields: [
             { name: 'title', type: 'text', required: true },
             {
-              name: 'bgImage',
-              label: 'Background image',
+              name: 'bgMedia',
+              label: 'Background media',
               type: 'upload',
-              relationTo: 'media',
+              relationTo: ['media', 'video'],
               required: true,
             },
             { name: 'logo', type: 'upload', relationTo: 'logo' },

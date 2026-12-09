@@ -20,7 +20,7 @@ import { Gallery } from './globals/Gallery'
 import { withGlobalRevalidation, withRevalidation } from './hooks/revalidateCms'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-
+//test
 // R2 files are public, so link straight to the bucket instead of streaming them through Payload
 const r2PublicFiles = {
   disablePayloadAccessControl: true,
