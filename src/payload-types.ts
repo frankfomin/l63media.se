@@ -593,7 +593,15 @@ export interface Home {
   id: number;
   hero: {
     title: string;
-    bgImage: number | Media;
+    bgMedia:
+      | {
+          relationTo: 'media';
+          value: number | Media;
+        }
+      | {
+          relationTo: 'video';
+          value: number | Video;
+        };
     logo?: (number | null) | Logo;
   };
   projects?: {
@@ -722,7 +730,7 @@ export interface HomeSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
-        bgImage?: T;
+        bgMedia?: T;
         logo?: T;
       };
   projects?:
