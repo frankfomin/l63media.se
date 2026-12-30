@@ -16,8 +16,8 @@ export function BtsGallery({ bts }: { bts: Project['bts'] }) {
   if (items.length === 0) return null
 
   return (
-    <section className="max-w-[120rem] w-full mx-auto px-2 sm:px-6 flex flex-col gap-10">
-      <h2 className="text-h1 uppercase">Bakom kulisserna</h2>
+    <section className="content-column flex flex-col gap-10">
+      <h2 className="text-h1 uppercase text-center">Bakom kulisserna</h2>
       <Masonry>
         {items.map((item, i) =>
           typeof item.value === 'number' ? null : item.relationTo === 'video' ? (

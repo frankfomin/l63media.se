@@ -23,6 +23,21 @@ export const Home: GlobalConfig = {
           ],
         },
         {
+          name: 'aboutL63',
+          label: 'About L63',
+          fields: [
+            { name: 'title', type: 'text' },
+            { name: 'description', type: 'textarea' },
+            {
+              name: 'image',
+              label: 'image',
+              type: 'upload',
+              relationTo: ['media'],
+            },
+            { name: 'signature', type: 'upload', relationTo: 'logo' },
+          ],
+        },
+        {
           name: 'projects',
           label: 'Projects',
           fields: [

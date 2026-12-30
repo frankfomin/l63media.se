@@ -8,6 +8,7 @@ import { PageTransition } from '@/components/page-transition'
 import { CustomerSection } from './customer-section'
 import { SocialSection } from '@/components/social-section'
 import Link from 'next/link'
+import { AboutL63Section } from './about-l63-section'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,17 +19,9 @@ export default async function HomePage() {
     <main className="max-w-[120rem] w-full mx-auto">
       <Header hero={home.hero} />
       <ContentOverHero>
-        <section className="flex flex-col gap-5 px-2 sm:px-6">
-          <h2 className="text-h1 uppercase text-center">För skapandets skull</h2>
-
-          <div className="flex flex-row justify-center">
-            <div className="aspect-square flex-1 bg-gray-700 rounded-l-3xl" />
-            <div className="aspect-square flex-1 bg-gray-500" />
-            <div className="aspect-square flex-1 bg-gray-300 rounded-r-xl" />
-          </div>
-        </section>
+        <AboutL63Section aboutL63={home.aboutL63} />
         {projects.length > 0 && (
-          <section className="flex flex-col gap-10 w-full px-2 sm:px-6">
+          <section className="content-column flex flex-col gap-15">
             <h2 className="text-h1 uppercase text-center">Tidigare projekt</h2>
             <ProjectCarousel projects={projects} />
             <div className="flex lg:justify-end justify-center w-full">

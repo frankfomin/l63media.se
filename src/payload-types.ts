@@ -604,6 +604,15 @@ export interface Home {
         };
     logo?: (number | null) | Logo;
   };
+  aboutL63?: {
+    title?: string | null;
+    description?: string | null;
+    image?: {
+      relationTo: 'media';
+      value: number | Media;
+    } | null;
+    signature?: (number | null) | Logo;
+  };
   projects?: {
     /**
      * Shown in this order in the carousel. The middle project is centered when the page loads.
@@ -732,6 +741,14 @@ export interface HomeSelect<T extends boolean = true> {
         title?: T;
         bgMedia?: T;
         logo?: T;
+      };
+  aboutL63?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        signature?: T;
       };
   projects?:
     | T

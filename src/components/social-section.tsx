@@ -7,7 +7,7 @@ import Link from 'next/link'
 export function SocialSection({ socials }: { socials: Home['socials'] }) {
   const socialAccounts = socials?.socialMedia
   return (
-    <section aria-labelledby="social-heading" className="flex flex-col gap-10 px-2 sm:px-6">
+    <section aria-labelledby="social-heading" className="content-column flex flex-col gap-15">
       <h2 id="social-heading" className="text-h1 uppercase text-center">
         Se mer
       </h2>

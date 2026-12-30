@@ -49,7 +49,7 @@ export function MainMediaGallery({ media }: { media: MainMediaItem[] }) {
 
   if (media.length === 1) {
     return (
-      <section className="flex flex-col gap-10 px-2 sm:px-6">
+      <section className="content-column">
         <MainMedia item={media[0]} />
       </section>
     )

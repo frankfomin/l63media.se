@@ -136,8 +136,8 @@ async function ProjectContent({ params }: { params: Params }) {
           </div>
         </div>
       </header>
-      <section className="max-w-[120rem] w-full mx-auto px-2 sm:px-6">
-        <div className="flex flex-col gap-10 sm:flex-row-reverse sm:justify-between sm:gap-20 w-full">
+      <section className="content-column">
+        <div className="flex flex-col gap-10 sm:flex-row sm:justify-between sm:gap-20 w-full">
           <div className="flex flex-col gap-2">
             <aside className="text-label text-muted uppercase">Bakgrund</aside>
             <p className="text-lead max-w-2xl">{description}</p>
@@ -156,19 +156,18 @@ async function ProjectContent({ params }: { params: Params }) {
         <div className="flex flex-col gap-16 sm:gap-24">
           {mediaGroups.map((group) => (
             <section key={group.id} className="flex flex-col gap-6 sm:gap-10">
-              <h2 className="text-h1 uppercase px-2 sm:px-6">{group.year}</h2>
+              <h2 className="content-column text-h1 uppercase text-center">{group.year}</h2>
               <MainMediaGallery media={group.items} />
             </section>
           ))}
         </div>
       ) : (
-        // One year, or none (renders nothing when the list is empty)
         <MainMediaGallery media={mediaGroups[0]?.items ?? []} />
       )}
       <BtsGallery bts={project.bts} />
       {otherProjects.length > 0 && (
         <section className="flex flex-col gap-10 px-2 sm:px-6">
-          <h2 className="text-h1 uppercase">Mer projekt</h2>
+          <h2 className="text-h1 uppercase text-center">Mer projekt</h2>
           <Carousel opts={{ align: 'start' }} className="w-full">
             <CarouselContent>
               {otherProjects.map((p) => (

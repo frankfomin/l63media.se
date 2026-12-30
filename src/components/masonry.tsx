@@ -17,7 +17,7 @@ export function Masonry({
   return (
     <div
       className={cn(
-        'columns-1 sm:columns-2 lg:columns-3 gap-4',
+        'columns-1 md:columns-2 gap-4',
         'supports-[display:grid-lanes]:[display:grid-lanes] supports-[display:grid-lanes]:grid-cols-1 lg:supports-[display:grid-lanes]:grid-cols-3',
         className,
       )}

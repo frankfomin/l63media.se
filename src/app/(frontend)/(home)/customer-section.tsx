@@ -22,7 +22,7 @@ export async function CustomerSection({ customers }: { customers: Home['customer
 
   return (
     <section
-      className="flex flex-col gap-10 px-2 sm:px-6 [--logo:3.5rem] sm:[--logo:4rem] lg:[--logo:5rem]"
+      className="content-column flex flex-col gap-15 [--logo:3.5rem] sm:[--logo:4rem] lg:[--logo:5rem]"
       role="region"
       aria-roledescription="Customer logos"
       aria-label="Customers of L63 media"

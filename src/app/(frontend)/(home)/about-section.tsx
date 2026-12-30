@@ -8,15 +8,16 @@ import Link from 'next/link'
 export function AboutSection({ about }: { about: Home['about'] }) {
   return (
     <section
-      className="flex flex-col gap-10 sm:min-h-screen px-2 sm:px-6"
+      className="content-column flex flex-col gap-15 sm:min-h-screen"
       role="region"
       aria-roledescription="about"
       aria-label="About Adam Lindsköld"
     >
-      <div className="text-center flex flex-col gap-2">
+      <div className="text-center flex flex-col">
         <h2 className="text-h1 uppercase">{about.heading}</h2>
+        <span className="text-muted text-lead text-center">Adam Lindsköld</span>
       </div>
-      <p className="text-center text-lead text-pretty max-w-3xl mx-auto text-muted">{about.bio}</p>
+      <p className="text-center text-lead text-pretty max-w-3xl mx-auto">{about.bio}</p>
       <div className="grid gap-6 sm:grid-flow-col sm:auto-cols-fr">
         {about.aboutImages?.map((img, i) => (
           <div className="" key={img.id}>

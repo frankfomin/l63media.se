@@ -26,7 +26,7 @@ export default async function AboutPage() {
         </header>
 
         {/* Stacked on phones and tablets: side by side, the bio gets too narrow to read */}
-        <section className="flex flex-col gap-10 md:flex-row md:justify-between w-full px-2 sm:px-6">
+        <section className="content-column flex flex-col gap-10 md:flex-row md:justify-between">
           <PayloadImage className="w-full md:w-1/3 object-cover" media={about.portrait} />
           <div className="md:w-1/2 flex flex-col gap-10">
             <TextAnimation>

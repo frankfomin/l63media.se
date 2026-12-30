@@ -13,6 +13,26 @@
  * Small text is never lighter than 500: thinner weights break up on the dark background.
  * Neco headings are always uppercase; the tracking below is tuned for caps.
  */
+/*
+ * Page widths: the hero/header and footer image go up to 120rem (1920px); everything else sits in
+ * the narrower content column (`content-column`), which is easier to read on big screens
+ */
+@theme {
+  --container-content: 90rem;
+}
+
+/* The content column: centered, at most --container-content wide, with the page's side padding */
+@utility content-column {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: --spacing(2);
+
+  @variant sm {
+    padding-inline: --spacing(6);
+  }
+}
+
 @theme {
   --text-display: clamp(3.5rem, 2rem + 7vw, 9rem);
   --text-display--line-height: 0.92;
@@ -73,15 +93,8 @@
 
 :root {
    --background: oklch(29% 0.022 104);
-  /* Brand olive, #2D2C1F */
-/*   --background: oklch(29% 0.022 104);
- */  /* Deep olive, ≈ #1C1B10: the hue of the brand's #2D2C1F, darker so media stands out */
-/*   --background: oklch(25% 0.02 104);
- */  /* Warm off-white: pure white looks cold and harsh on the olive */
-  --foreground: oklch(95% 0.012 100);
-  /* Secondary text: labels, handles, captions. A warm grey from the background's hue, ~9:1 on it */
+  --foreground: oklch(100% 0.0 100);
   --muted: oklch(78% 0.015 104);
-  /* Native controls, form fields and scrollbars render in their dark variants */
   color-scheme: dark;
 }
 
