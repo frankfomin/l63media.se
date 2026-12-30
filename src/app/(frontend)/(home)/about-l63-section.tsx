@@ -12,6 +12,8 @@ export function AboutL63Section({ aboutL63 }: { aboutL63: Home['aboutL63'] }) {
       <div className="flex justify-between w-full">
         <div className="flex flex-col flex-1 gap-5 ">
           <p className="text-h3 font-medium max-w-3xl">{aboutL63?.description}</p>
+          <p className="text-lead text-muted max-w-3xl">{aboutL63?.footer}</p>
+
           <div className="w-full flex justify-end">
             <PayloadImage className="w-90 h-90 object-contain" media={aboutL63?.signature} />
           </div>

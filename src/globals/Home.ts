@@ -28,6 +28,7 @@ export const Home: GlobalConfig = {
           fields: [
             { name: 'title', type: 'text' },
             { name: 'description', type: 'textarea' },
+            { name: 'footer', type: 'textarea' },
             {
               name: 'image',
               label: 'image',

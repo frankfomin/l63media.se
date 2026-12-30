@@ -607,6 +607,7 @@ export interface Home {
   aboutL63?: {
     title?: string | null;
     description?: string | null;
+    footer?: string | null;
     image?: {
       relationTo: 'media';
       value: number | Media;
@@ -747,6 +748,7 @@ export interface HomeSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+        footer?: T;
         image?: T;
         signature?: T;
       };
